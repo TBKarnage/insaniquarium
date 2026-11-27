@@ -254,16 +254,24 @@ export function renderGame(ctx: CanvasRenderingContext2D, state: GameState): voi
     const alpha = Math.min(1, state.bannerTimer);
     ctx.save();
     ctx.globalAlpha = alpha;
-    ctx.fillStyle = 'rgba(8, 32, 66, 0.82)';
+    const maxW = width - 28;
+    let fontSize = 13.5;
+    ctx.font = `700 ${fontSize}px system-ui, sans-serif`;
+    let textW = ctx.measureText(state.bannerText).width;
+    if (textW + 32 > maxW) {
+      fontSize = Math.max(10.5, (fontSize * (maxW - 32)) / textW);
+      ctx.font = `700 ${fontSize.toFixed(1)}px system-ui, sans-serif`;
+      textW = ctx.measureText(state.bannerText).width;
+    }
+    const bw = Math.min(maxW, Math.max(320, textW + 32));
+    const bx = (width - bw) * 0.5;
+    ctx.fillStyle = 'rgba(8, 32, 66, 0.85)';
     ctx.strokeStyle = '#38bdf8';
     ctx.lineWidth = 2;
-    const bw = Math.min(width - 40, 660);
-    const bx = (width - bw) * 0.5;
     roundRect(ctx, bx, height - 46, bw, 34, 10);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = '#f8fafc';
-    ctx.font = '700 13.5px system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(state.bannerText, width * 0.5, height - 24);
     ctx.restore();
@@ -505,10 +513,17 @@ function drawFish(ctx: CanvasRenderingContext2D, f: FishEntity, time: number, sh
     ctx.stroke();
 
     // Specular belly highlight
-    ctx.fillStyle = 'rgba(255,255,255,0.4)';
+    ctx.fillStyle = 'rgba(255,255,255,0.42)';
     ctx.beginPath();
     ctx.ellipse(-2, -6, 11, 4.5, 0, 0, Math.PI * 2);
     ctx.fill();
+
+    // Pectoral side fin
+    ctx.fillStyle = finColor;
+    ctx.beginPath();
+    ctx.ellipse(-2, 5, 6, 3.8, -0.35, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
 
     // Star emblem for Star Guppy
     if (f.starGuppy) {
@@ -553,22 +568,36 @@ function drawFish(ctx: CanvasRenderingContext2D, f: FishEntity, time: number, sh
       ctx.stroke();
     }
   } else if (f.species === 'carnivore') {
-    // Classic fierce black-and-red piranha Carnivore
+    // Fierce black-and-red piranha Carnivore
     ctx.save();
     ctx.translate(-26, 0);
     ctx.rotate(wag);
     ctx.fillStyle = '#dc2626';
-    ctx.strokeStyle = '#1f2937';
+    ctx.strokeStyle = '#0f172a';
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(0, 0);
-    ctx.lineTo(-16, -15);
+    ctx.lineTo(-17, -15);
     ctx.lineTo(-10, 0);
-    ctx.lineTo(-16, 15);
+    ctx.lineTo(-17, 15);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
     ctx.restore();
+
+    // Jagged crimson dorsal spike fin
+    ctx.fillStyle = '#dc2626';
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(-14, -15);
+    ctx.lineTo(-5, -28);
+    ctx.lineTo(2, -19);
+    ctx.lineTo(10, -27);
+    ctx.lineTo(14, -15);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
 
     ctx.fillStyle = hungry ? '#57534e' : f.tint ?? '#1e293b';
     ctx.strokeStyle = '#0f172a';
@@ -584,87 +613,263 @@ function drawFish(ctx: CanvasRenderingContext2D, f: FishEntity, time: number, sh
     ctx.ellipse(2, 9, 20, 8, 0, 0, Math.PI);
     ctx.fill();
 
+    // Pectoral spike fin
+    ctx.fillStyle = '#dc2626';
+    ctx.beginPath();
+    ctx.moveTo(2, 4);
+    ctx.lineTo(-10, 14);
+    ctx.lineTo(-2, 16);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
     // Sharp white teeth!
     ctx.fillStyle = '#ffffff';
     for (let t = 0; t < 4; t++) {
       ctx.beginPath();
       ctx.moveTo(10 + t * 4.2, 6);
-      ctx.lineTo(12 + t * 4.2, 12);
+      ctx.lineTo(12 + t * 4.2, 13);
       ctx.lineTo(14 + t * 4.2, 6);
       ctx.closePath();
       ctx.fill();
     }
     drawCartoonEye(ctx, 13, -6, 6.5, !f.alive, true);
   } else if (f.species === 'starcatcher') {
-    // Orange bottom-crawling Starcatcher with wide upward mouth
-    ctx.fillStyle = hungry ? '#78716c' : '#fb923c';
+    // Goofy bright orange bottom-crawling Starcatcher with wide upward mouth
+    const bodyCol = hungry ? '#78716c' : '#fb923c';
+    // Stubby side flippers
+    ctx.fillStyle = '#ea580c';
     ctx.strokeStyle = '#7c2d12';
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 2.6;
     ctx.beginPath();
-    ctx.arc(0, 0, 22, Math.PI, 0);
-    ctx.lineTo(24, 14);
-    ctx.lineTo(-24, 14);
+    ctx.moveTo(-22, 6);
+    ctx.lineTo(-33, 12);
+    ctx.lineTo(-24, 16);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(22, 6);
+    ctx.lineTo(33, 12);
+    ctx.lineTo(24, 16);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Wide scoop body
+    ctx.fillStyle = bodyCol;
+    ctx.strokeStyle = '#7c2d12';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(-24, 14);
+    ctx.quadraticCurveTo(-24, -14, -10, -14);
+    ctx.quadraticCurveTo(0, 2, 10, -14);
+    ctx.quadraticCurveTo(24, -14, 24, 14);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Wide scoop mouth throat
+    ctx.fillStyle = '#9a3412';
+    ctx.beginPath();
+    ctx.ellipse(0, -6, 10, 5, 0, 0, Math.PI);
+    ctx.fill();
+
     // Yellow spots
     ctx.fillStyle = '#fde047';
     ctx.beginPath();
-    ctx.arc(-8, -4, 4, 0, Math.PI * 2);
-    ctx.arc(8, -2, 3.5, 0, Math.PI * 2);
+    ctx.arc(-11, 4, 3.8, 0, Math.PI * 2);
+    ctx.arc(11, 5, 3.5, 0, Math.PI * 2);
+    ctx.arc(0, 7, 4, 0, Math.PI * 2);
     ctx.fill();
-    drawCartoonEye(ctx, -7, -11, 5, !f.alive, hungry);
-    drawCartoonEye(ctx, 7, -11, 5, !f.alive, hungry);
+
+    drawCartoonEye(ctx, -12, -14, 5.5, !f.alive, hungry);
+    drawCartoonEye(ctx, 12, -14, 5.5, !f.alive, hungry);
   } else if (f.species === 'guppycruncher') {
-    // Spiny indigo-purple bottom Guppycruncher
-    ctx.fillStyle = hungry ? '#64748b' : '#4f46e5';
+    // Spiny indigo-purple armored bottom Guppycruncher
+    ctx.save();
+    ctx.translate(-24, 2);
+    ctx.rotate(wag * 0.7);
+    ctx.fillStyle = '#6366f1';
     ctx.strokeStyle = '#1e1b4b';
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 2.6;
     ctx.beginPath();
-    ctx.ellipse(0, 2, 26, 17, 0, 0, Math.PI * 2);
+    ctx.moveTo(0, 0);
+    ctx.lineTo(-14, -10);
+    ctx.lineTo(-10, 10);
+    ctx.closePath();
     ctx.fill();
     ctx.stroke();
-    // Top spikes
-    ctx.fillStyle = '#c084fc';
-    [-12, 0, 12].forEach((sx) => {
+    ctx.restore();
+
+    // Stubby walking crab-feet
+    ctx.strokeStyle = '#1e1b4b';
+    ctx.lineWidth = 3.5;
+    [-14, 0, 14].forEach((lx) => {
       ctx.beginPath();
-      ctx.moveTo(sx - 5, -13);
-      ctx.lineTo(sx, -24);
-      ctx.lineTo(sx + 5, -13);
+      ctx.moveTo(lx, 14);
+      ctx.lineTo(lx + 4, 22);
+      ctx.stroke();
+    });
+
+    // Spiky top plates
+    ctx.fillStyle = '#c084fc';
+    ctx.strokeStyle = '#1e1b4b';
+    ctx.lineWidth = 2.6;
+    [-14, -3, 8].forEach((sx) => {
+      ctx.beginPath();
+      ctx.moveTo(sx - 5, -12);
+      ctx.lineTo(sx, -25);
+      ctx.lineTo(sx + 5, -12);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
     });
-    drawCartoonEye(ctx, 11, -3, 6, !f.alive, true);
-  } else if (f.species === 'beetlemuncher') {
-    // Sleek emerald-gold Beetlemuncher
-    ctx.fillStyle = hungry ? '#6b7280' : '#059669';
-    ctx.strokeStyle = '#064e3b';
+
+    // Body
+    ctx.fillStyle = hungry ? '#64748b' : '#4f46e5';
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.ellipse(0, 0, 30, 19, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 1, 27, 17, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
+
+    // Magenta belly stripe
+    ctx.fillStyle = '#a855f7';
+    ctx.beginPath();
+    ctx.ellipse(-2, 10, 18, 6, 0, 0, Math.PI);
+    ctx.fill();
+
+    // Crunching fang jaw
+    ctx.fillStyle = '#ffffff';
+    for (let t = 0; t < 3; t++) {
+      ctx.beginPath();
+      ctx.moveTo(10 + t * 5, 7);
+      ctx.lineTo(12.5 + t * 5, 14);
+      ctx.lineTo(15 + t * 5, 7);
+      ctx.closePath();
+      ctx.fill();
+    }
+    drawCartoonEye(ctx, 13, -5, 6, !f.alive, true);
+  } else if (f.species === 'beetlemuncher') {
+    // Sleek emerald-gold Beetlemuncher with crescent fins & jewel flank!
+    ctx.save();
+    ctx.translate(-26, 0);
+    ctx.rotate(wag);
+    ctx.fillStyle = '#fde047';
+    ctx.strokeStyle = '#064e3b';
+    ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(-18, -16);
+    ctx.lineTo(-10, 0);
+    ctx.lineTo(-18, 16);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // Sweeping dorsal sail fin
+    ctx.fillStyle = '#fde047';
+    ctx.strokeStyle = '#064e3b';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(-14, -15);
+    ctx.quadraticCurveTo(-2, -32, 12, -14);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Ventral fin
+    ctx.beginPath();
+    ctx.moveTo(-8, 16);
+    ctx.lineTo(-14, 27);
+    ctx.lineTo(4, 17);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Emerald body
+    ctx.fillStyle = hungry ? '#6b7280' : '#059669';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 30, 18, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Jewel gold flank & cheek stripe
     ctx.fillStyle = '#fde047';
     ctx.beginPath();
-    ctx.ellipse(-4, 0, 14, 7, 0, 0, Math.PI * 2);
+    ctx.ellipse(-5, 0, 13, 6.5, 0, 0, Math.PI * 2);
     ctx.fill();
-    drawCartoonEye(ctx, 15, -5, 6.5, !f.alive, hungry);
+    ctx.strokeStyle = '#a7f3d0';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.arc(10, 2, 7, -0.7, 0.9);
+    ctx.stroke();
+
+    drawCartoonEye(ctx, 16, -5, 6.5, !f.alive, hungry);
   } else if (f.species === 'breeder') {
-    // Plump rosy-coral Momma Breeder fish
+    // Plump rosy-coral Momma Breeder fish with lush fins & clean curved stripes
     const sc = 0.85 + f.stage * 0.2;
     ctx.scale(sc, sc);
+
+    // Fan tail fin
+    ctx.save();
+    ctx.translate(-21, 0);
+    ctx.rotate(wag);
+    ctx.fillStyle = '#fda4af';
+    ctx.strokeStyle = '#881337';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(-16, -16, -15, 0);
+    ctx.quadraticCurveTo(-16, 16, 0, 0);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // Flowing dorsal fin
+    ctx.fillStyle = '#fda4af';
+    ctx.strokeStyle = '#881337';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(-10, -16);
+    ctx.quadraticCurveTo(2, -28, 13, -15);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Body + cleanly clipped stripes
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 24, 19, 0, 0, Math.PI * 2);
     ctx.fillStyle = hungry ? '#9ca3af' : '#fb7185';
+    ctx.fill();
+    ctx.clip();
+    ctx.strokeStyle = '#fde68a';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(-9, -20);
+    ctx.quadraticCurveTo(-3, 0, -9, 20);
+    ctx.moveTo(1, -20);
+    ctx.quadraticCurveTo(7, 0, 1, 20);
+    ctx.stroke();
+    ctx.restore();
+
     ctx.strokeStyle = '#881337';
     ctx.lineWidth = 2.8;
     ctx.beginPath();
     ctx.ellipse(0, 0, 24, 19, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Pearl crest
+    ctx.fillStyle = '#fde047';
+    ctx.beginPath();
+    ctx.arc(4, -20, 4, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
-    // Rosy stripes
-    ctx.fillStyle = '#fde68a';
-    ctx.fillRect(-9, -15, 5, 30);
-    ctx.fillRect(0, -16, 5, 32);
+
     drawCartoonEye(ctx, 12, -5, 6, !f.alive, hungry);
   } else if (f.species === 'ultravore') {
     // Massive horned Ultravore sea dragon!
@@ -676,13 +881,27 @@ function drawFish(ctx: CanvasRenderingContext2D, f: FishEntity, time: number, sh
     ctx.lineWidth = 3.5;
     ctx.beginPath();
     ctx.moveTo(0, 0);
-    ctx.lineTo(-22, -22);
+    ctx.lineTo(-24, -22);
     ctx.lineTo(-14, 0);
-    ctx.lineTo(-22, 22);
+    ctx.lineTo(-24, 22);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
     ctx.restore();
+
+    // Back dragon spines
+    ctx.fillStyle = '#2dd4bf';
+    ctx.strokeStyle = '#1e1b4b';
+    ctx.lineWidth = 2.8;
+    [-18, -4].forEach((sx) => {
+      ctx.beginPath();
+      ctx.moveTo(sx - 6, -24);
+      ctx.lineTo(sx, -36);
+      ctx.lineTo(sx + 6, -24);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    });
 
     ctx.fillStyle = hungry ? '#64748b' : '#7c3aed';
     ctx.strokeStyle = '#1e1b4b';
@@ -692,15 +911,24 @@ function drawFish(ctx: CanvasRenderingContext2D, f: FishEntity, time: number, sh
     ctx.fill();
     ctx.stroke();
 
-    // Glowing teal scales & horns
+    // Glowing teal scales & twin horns
     ctx.fillStyle = '#2dd4bf';
     ctx.beginPath();
-    ctx.ellipse(-6, -10, 22, 9, 0, 0, Math.PI * 2);
+    ctx.ellipse(-8, -10, 20, 8, 0, 0, Math.PI * 2);
     ctx.fill();
+    // Winged pectoral fin
+    ctx.beginPath();
+    ctx.moveTo(-4, 6);
+    ctx.lineTo(-24, 26);
+    ctx.lineTo(4, 22);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
     ctx.fillStyle = '#fef08a';
     ctx.beginPath();
     ctx.moveTo(8, -24);
-    ctx.lineTo(18, -38);
+    ctx.lineTo(20, -40);
     ctx.lineTo(18, -20);
     ctx.closePath();
     ctx.fill();
@@ -754,6 +982,7 @@ function drawPet(ctx: CanvasRenderingContext2D, p: PetEntity, time: number, show
   const form: PetId = p.activeForm;
   const meta = PET_CATALOG[form];
   const bob = Math.sin(p.phase) * 4;
+  const finWag = Math.sin(p.phase * 1.4) * 0.24;
 
   ctx.save();
   ctx.translate(p.x, p.y + (form === 'stinky' || form === 'niko' || form === 'rufus' || form === 'rhubarb' ? 0 : bob));
@@ -770,7 +999,6 @@ function drawPet(ctx: CanvasRenderingContext2D, p: PetEntity, time: number, show
         ctx.ellipse(6, 8, 22, 9, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
-        // Eye stalks
         ctx.beginPath();
         ctx.moveTo(18, 2);
         ctx.lineTo(24, -10);
@@ -790,7 +1018,7 @@ function drawPet(ctx: CanvasRenderingContext2D, p: PetEntity, time: number, show
       ctx.strokeStyle = '#fef3c7';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.arc(-4, -2, 9, 0, Math.PI * 1.5);
+      ctx.arc(-4, -2, 10, 0, Math.PI * 1.6);
       ctx.stroke();
       break;
     }
@@ -800,12 +1028,10 @@ function drawPet(ctx: CanvasRenderingContext2D, p: PetEntity, time: number, show
       ctx.fillStyle = '#c084fc';
       ctx.strokeStyle = '#581c87';
       ctx.lineWidth = 3;
-      // Bottom shell
       ctx.beginPath();
       ctx.ellipse(0, 10, 26, 12, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
-      // Top shell
       const openAngle = p.state === 'pearl_ready' ? -0.58 : -0.05;
       ctx.save();
       ctx.translate(-22, 6);
@@ -830,33 +1056,168 @@ function drawPet(ctx: CanvasRenderingContext2D, p: PetEntity, time: number, show
     }
 
     case 'itchy': {
-      // Blue swordfish (fierce red eyes when attacking!)
+      // Sleek blue swordfish with tail, racing stripe, and tall sail fin
+      ctx.save();
+      ctx.translate(-23, 0);
+      ctx.rotate(finWag);
+      ctx.fillStyle = '#0284c7';
+      ctx.strokeStyle = '#0c4a6e';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-14, -12);
+      ctx.lineTo(-9, 0);
+      ctx.lineTo(-14, 12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
       ctx.fillStyle = '#38bdf8';
       ctx.strokeStyle = '#0c4a6e';
       ctx.lineWidth = 2.8;
-      // Long sword snout
       ctx.beginPath();
       ctx.moveTo(18, -3);
-      ctx.lineTo(42, 0);
+      ctx.lineTo(44, 0);
       ctx.lineTo(18, 4);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-      // Body
       ctx.beginPath();
       ctx.ellipse(0, 0, 24, 13, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
-      // Sail fin
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-14, 1);
+      ctx.lineTo(22, 1);
+      ctx.stroke();
       ctx.fillStyle = '#0284c7';
+      ctx.strokeStyle = '#0c4a6e';
+      ctx.lineWidth = 2.5;
       ctx.beginPath();
       ctx.moveTo(-12, -12);
-      ctx.lineTo(0, -26);
+      ctx.lineTo(0, -27);
       ctx.lineTo(12, -12);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
       drawCartoonEye(ctx, 11, -3, 5.5, false, p.state === 'attacking');
+      break;
+    }
+
+    case 'prego': {
+      // Plump rosy-pink Momma Fish with golden bow crest & ruffled tail
+      ctx.save();
+      ctx.translate(-20, 2);
+      ctx.rotate(finWag);
+      ctx.fillStyle = '#f9a8d4';
+      ctx.strokeStyle = '#831843';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(-16, -14, -14, 0);
+      ctx.quadraticCurveTo(-16, 14, 0, 0);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = '#f472b6';
+      ctx.strokeStyle = '#831843';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.ellipse(0, 2, 23, 18, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#fce7f3';
+      ctx.beginPath();
+      ctx.ellipse(0, 9, 14, 7, 0, 0, Math.PI);
+      ctx.fill();
+      // Golden ribbon bow on top
+      ctx.fillStyle = '#fde047';
+      ctx.strokeStyle = '#831843';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, -16);
+      ctx.lineTo(-9, -24);
+      ctx.lineTo(-4, -13);
+      ctx.moveTo(0, -16);
+      ctx.lineTo(9, -24);
+      ctx.lineTo(4, -13);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      drawCartoonEye(ctx, 11, -3, 5.5, false, false);
+      break;
+    }
+
+    case 'zorf': {
+      // Upright S-curved Seahorse with tubular snout, crown crest, dorsal fin, belly ridges & curled tail!
+      // Fluttering dorsal fin
+      ctx.save();
+      ctx.translate(-10, -2);
+      ctx.rotate(Math.sin(time * 12) * 0.22);
+      ctx.fillStyle = '#fde047';
+      ctx.strokeStyle = '#3b0764';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(0, -7);
+      ctx.quadraticCurveTo(-14, -6, -11, 5);
+      ctx.quadraticCurveTo(-10, 10, 0, 7);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Crown crest
+      ctx.fillStyle = '#fde047';
+      ctx.strokeStyle = '#3b0764';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-6, -21);
+      ctx.lineTo(-9, -30);
+      ctx.lineTo(-1, -24);
+      ctx.lineTo(4, -32);
+      ctx.lineTo(8, -22);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Upright S-curved body + snout + curled tail
+      ctx.fillStyle = '#a855f7';
+      ctx.strokeStyle = '#3b0764';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(-2, -23);
+      ctx.quadraticCurveTo(12, -23, 12, -13);
+      ctx.lineTo(27, -11);
+      ctx.quadraticCurveTo(29, -6, 25, -5);
+      ctx.lineTo(12, -5);
+      ctx.quadraticCurveTo(16, 8, 7, 17);
+      ctx.quadraticCurveTo(0, 25, 8, 28);
+      ctx.quadraticCurveTo(14, 29, 12, 22);
+      ctx.quadraticCurveTo(8, 21, 9, 25);
+      ctx.quadraticCurveTo(-4, 34, -8, 18);
+      ctx.quadraticCurveTo(-11, 6, -9, -8);
+      ctx.quadraticCurveTo(-9, -22, -2, -23);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Segmented golden belly rings
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(2, -1);
+      ctx.quadraticCurveTo(9, 0, 11, 3);
+      ctx.moveTo(1, 5);
+      ctx.quadraticCurveTo(9, 7, 10, 10);
+      ctx.moveTo(0, 12);
+      ctx.quadraticCurveTo(6, 14, 7, 16);
+      ctx.stroke();
+
+      drawCartoonEye(ctx, 5, -14, 4.6, false, false);
       break;
     }
 
@@ -870,7 +1231,6 @@ function drawPet(ctx: CanvasRenderingContext2D, p: PetEntity, time: number, show
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-      // Tentacles
       ctx.strokeStyle = '#fbcfe8';
       ctx.lineWidth = 3;
       [-10, -3, 4, 11].forEach((tx, idx) => {
@@ -884,8 +1244,209 @@ function drawPet(ctx: CanvasRenderingContext2D, p: PetEntity, time: number, show
       break;
     }
 
+    case 'vert': {
+      // Skeleton Fish: skull head, exposed spine, curved ribs, skeletal tail!
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-18, 0);
+      ctx.lineTo(8, 0);
+      ctx.stroke();
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Bony tail rays
+      ctx.beginPath();
+      ctx.moveTo(-18, 0);
+      ctx.lineTo(-29, -11);
+      ctx.moveTo(-18, 0);
+      ctx.lineTo(-30, 0);
+      ctx.moveTo(-18, 0);
+      ctx.lineTo(-29, 11);
+      ctx.stroke();
+
+      // Curved skeletal ribs
+      [-12, -5, 2].forEach((rx) => {
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 4.6;
+        ctx.beginPath();
+        ctx.moveTo(rx, -11);
+        ctx.quadraticCurveTo(rx - 3, 0, rx, 11);
+        ctx.stroke();
+        ctx.strokeStyle = '#f8fafc';
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+      });
+
+      // Grinning skull head
+      ctx.fillStyle = '#f1f5f9';
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.ellipse(14, -1, 13, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(18, -3, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(19, -3, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+
+    case 'rufus': {
+      // Red Fiddler Crab with ONE MASSIVE golden fiddler claw + tiny left claw
+      ctx.strokeStyle = '#7f1d1d';
+      ctx.lineWidth = 3;
+      [-14, -7, 7, 14].forEach((lx) => {
+        ctx.beginPath();
+        ctx.moveTo(lx, 10);
+        ctx.lineTo(lx * 1.4, 20);
+        ctx.stroke();
+      });
+      // Small back claw
+      ctx.fillStyle = '#ef4444';
+      ctx.strokeStyle = '#450a0a';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(-20, -4, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // GIANT front fiddler claw!
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.ellipse(20, -10, 14, 10, -0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Crab carapace
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath();
+      ctx.ellipse(0, 3, 19, 13, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      drawCartoonEye(ctx, -6, -12, 4.2, false, p.state === 'attacking');
+      drawCartoonEye(ctx, 6, -12, 4.2, false, p.state === 'attacking');
+      break;
+    }
+
+    case 'rhubarb': {
+      // Hermit Crab in a large spiral cream/amber conch shell!
+      ctx.strokeStyle = '#9a3412';
+      ctx.lineWidth = 3;
+      [-4, 6, 14].forEach((lx) => {
+        ctx.beginPath();
+        ctx.moveTo(lx, 10);
+        ctx.lineTo(lx + 4, 20);
+        ctx.stroke();
+      });
+      // Spiral Conch Shell
+      ctx.fillStyle = '#fbbf24';
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(-24, 6);
+      ctx.quadraticCurveTo(-18, -22, 6, -14);
+      ctx.quadraticCurveTo(18, -4, 10, 10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = '#b45309';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-14, -6);
+      ctx.lineTo(-6, 6);
+      ctx.moveTo(-4, -12);
+      ctx.lineTo(3, 6);
+      ctx.stroke();
+      // Orange hermit crab body & small symmetrical nippers
+      ctx.fillStyle = '#f97316';
+      ctx.strokeStyle = '#7c2d12';
+      ctx.beginPath();
+      ctx.ellipse(12, 5, 13, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(24, 0, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      drawCartoonEye(ctx, 13, -7, 4.2, false, false);
+      drawCartoonEye(ctx, 21, -6, 4.2, false, false);
+      break;
+    }
+
+    case 'meryl': {
+      // Cartoon Mermaid with flowing golden hair and shimmering teal tail fluke!
+      ctx.save();
+      ctx.translate(-14, 8);
+      ctx.rotate(finWag * 0.7);
+      ctx.fillStyle = '#2dd4bf';
+      ctx.strokeStyle = '#042f2e';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(14, -4);
+      ctx.quadraticCurveTo(-2, 8, -14, 2);
+      ctx.lineTo(-24, -8);
+      ctx.lineTo(-18, 4);
+      ctx.lineTo(-24, 14);
+      ctx.lineTo(-8, 10);
+      ctx.quadraticCurveTo(6, 12, 16, 4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Torso
+      ctx.fillStyle = '#fed7aa';
+      ctx.strokeStyle = '#7c2d12';
+      ctx.lineWidth = 2.4;
+      roundRect(ctx, -4, -8, 14, 16, 5);
+      ctx.fill();
+      ctx.stroke();
+      // Lavender seashell top
+      ctx.fillStyle = '#c084fc';
+      ctx.beginPath();
+      ctx.arc(5, 0, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Golden hair + head
+      ctx.fillStyle = '#fde047';
+      ctx.strokeStyle = '#78350f';
+      ctx.beginPath();
+      ctx.ellipse(-2, -16, 12, 10, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#fed7aa';
+      ctx.beginPath();
+      ctx.arc(5, -16, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      drawCartoonEye(ctx, 8, -17, 3.6, false, false);
+      break;
+    }
+
     case 'wadsworth': {
-      // Big friendly blue whale!
+      // Big friendly blue whale with tail fluke and blowhole spout!
+      ctx.save();
+      ctx.translate(-30, 0);
+      ctx.rotate(finWag * 0.6);
+      ctx.fillStyle = '#1d4ed8';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-14, -12);
+      ctx.lineTo(-8, 0);
+      ctx.lineTo(-14, 12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
       ctx.fillStyle = '#2563eb';
       ctx.strokeStyle = '#1e3a8a';
       ctx.lineWidth = 3;
@@ -907,13 +1468,245 @@ function drawPet(ctx: CanvasRenderingContext2D, p: PetEntity, time: number, show
       break;
     }
 
+    case 'seymour': {
+      // Sea Turtle with patterned emerald shell and paddling flippers!
+      const paddle = Math.sin(time * 4 + p.phase) * 0.25;
+      ctx.fillStyle = '#86efac';
+      ctx.strokeStyle = '#052e16';
+      ctx.lineWidth = 2.4;
+      // Back flipper
+      ctx.beginPath();
+      ctx.ellipse(-14, 12, 9, 4.5, -0.5 + paddle, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Head
+      ctx.beginPath();
+      ctx.ellipse(22, -2, 10, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Domed green shell
+      ctx.fillStyle = '#16a34a';
+      ctx.beginPath();
+      ctx.ellipse(-2, 0, 21, 15, 0, Math.PI, 0);
+      ctx.lineTo(19, 8);
+      ctx.lineTo(-23, 8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Scute markings
+      ctx.strokeStyle = '#86efac';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-10, -10);
+      ctx.lineTo(6, -10);
+      ctx.lineTo(10, 0);
+      ctx.lineTo(-14, 0);
+      ctx.closePath();
+      ctx.stroke();
+      // Front flipper
+      ctx.fillStyle = '#86efac';
+      ctx.strokeStyle = '#052e16';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.ellipse(8, 12, 11, 5, 0.5 - paddle, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      drawCartoonEye(ctx, 25, -4, 4.2, false, false);
+      break;
+    }
+
+    case 'shrapnel': {
+      // Riveted Metal Robot Fish with hazard stripe, glowing visor eye & blinking antenna
+      ctx.save();
+      ctx.translate(-22, 0);
+      ctx.rotate(finWag);
+      ctx.fillStyle = '#64748b';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-13, -11);
+      ctx.lineTo(-13, 11);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = '#f97316';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(0, -14);
+      ctx.lineTo(0, -26);
+      ctx.stroke();
+      ctx.fillStyle = Math.floor(time * 6) % 2 === 0 ? '#ef4444' : '#fde047';
+      ctx.beginPath();
+      ctx.arc(0, -27, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.8;
+      roundRect(ctx, -22, -14, 44, 28, 12);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#f97316';
+      ctx.fillRect(-10, -13, 7, 26);
+      // Glowing porthole eye
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.arc(11, -3, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.arc(11, -3, 4, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+
+    case 'gumbo': {
+      // Deep-indigo Anglerfish with fangs & glowing lantern stalk
+      ctx.save();
+      ctx.translate(-21, 0);
+      ctx.rotate(finWag);
+      ctx.fillStyle = '#6366f1';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-13, -11);
+      ctx.lineTo(-13, 11);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = '#4338ca';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 23, 17, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Glowing lantern lure
+      ctx.strokeStyle = '#c7d2fe';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(8, -14);
+      ctx.quadraticCurveTo(24, -29, 29, -12);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.35)';
+      ctx.beginPath();
+      ctx.arc(29, -10, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath();
+      ctx.arc(29, -10, 6.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Underbite teeth
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(12, 8);
+      ctx.lineTo(15, 2);
+      ctx.lineTo(18, 8);
+      ctx.closePath();
+      ctx.fill();
+      drawCartoonEye(ctx, 11, -5, 5.5, false, false);
+      break;
+    }
+
+    case 'blip': {
+      // Sleek bright-cyan Porpoise with curved dorsal fin & bottle snout!
+      ctx.save();
+      ctx.translate(-23, 2);
+      ctx.rotate(finWag * 0.7);
+      ctx.fillStyle = '#0284c7';
+      ctx.strokeStyle = '#082f49';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-12, -10);
+      ctx.lineTo(-12, 10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Dorsal fin
+      ctx.fillStyle = '#0284c7';
+      ctx.strokeStyle = '#082f49';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(-6, -11);
+      ctx.quadraticCurveTo(-2, -25, 8, -11);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Bottle-nose porpoise silhouette
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.moveTo(-22, 2);
+      ctx.quadraticCurveTo(-12, -15, 12, -11);
+      ctx.lineTo(29, -2);
+      ctx.quadraticCurveTo(32, 3, 25, 6);
+      ctx.lineTo(14, 9);
+      ctx.quadraticCurveTo(-8, 15, -22, 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#e0f2fe';
+      ctx.beginPath();
+      ctx.ellipse(2, 6, 14, 5, 0, 0, Math.PI);
+      ctx.fill();
+      drawCartoonEye(ctx, 13, -3, 4.5, false, false);
+      break;
+    }
+
+    case 'nimbus': {
+      // Graceful wide-winged Manta Ray with wing flap & whip tail!
+      const flap = Math.sin(time * 5 + p.phase) * 7;
+      ctx.strokeStyle = '#1e40af';
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(-18, 2);
+      ctx.quadraticCurveTo(-30, 8, -38, 14);
+      ctx.stroke();
+
+      ctx.fillStyle = '#60a5fa';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(26, 0);
+      ctx.quadraticCurveTo(4, -22 - flap, -22, 0);
+      ctx.quadraticCurveTo(4, 16 + flap * 0.5, 26, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#e0e7ff';
+      ctx.beginPath();
+      ctx.ellipse(4, 4, 12, 4.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      drawCartoonEye(ctx, 14, -4, 4.5, false, false);
+      break;
+    }
+
     case 'amp': {
-      // Crackling electric eel!
-      ctx.strokeStyle = p.state === 'charging' ? '#fde047' : '#f59e0b';
-      ctx.lineWidth = 14;
+      // Crackling S-curved Electric Eel with cyan dorsal crest!
+      const wave = Math.sin(time * 8 + p.phase) * 6;
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 5;
       ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(-26, Math.sin(time * 8) * 6);
+      ctx.moveTo(-26, wave - 4);
+      ctx.quadraticCurveTo(-6, -15, 10, 0);
+      ctx.stroke();
+
+      ctx.strokeStyle = p.state === 'charging' ? '#fde047' : '#f59e0b';
+      ctx.lineWidth = 13;
+      ctx.beginPath();
+      ctx.moveTo(-26, wave);
       ctx.quadraticCurveTo(-6, -12, 10, 4);
       ctx.lineTo(24, 0);
       ctx.stroke();
@@ -928,8 +1721,280 @@ function drawPet(ctx: CanvasRenderingContext2D, p: PetEntity, time: number, show
       break;
     }
 
+    case 'gash': {
+      // Fierce Shark with tall dorsal fin, crescent tail, white belly & toothy grin!
+      ctx.save();
+      ctx.translate(-25, 0);
+      ctx.rotate(finWag);
+      ctx.fillStyle = '#475569';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-15, -16);
+      ctx.lineTo(-8, 0);
+      ctx.lineTo(-13, 13);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Tall dorsal fin
+      ctx.fillStyle = '#334155';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(-8, -12);
+      ctx.lineTo(2, -30);
+      ctx.lineTo(10, -12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Torpedo shark body
+      ctx.fillStyle = '#475569';
+      ctx.beginPath();
+      ctx.moveTo(-25, 0);
+      ctx.quadraticCurveTo(-8, -16, 18, -11);
+      ctx.lineTo(31, -2);
+      ctx.quadraticCurveTo(28, 12, 8, 13);
+      ctx.quadraticCurveTo(-14, 14, -25, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.ellipse(4, 8, 16, 4.5, 0, 0, Math.PI);
+      ctx.fill();
+      // Teeth
+      ctx.fillStyle = '#ffffff';
+      for (let t = 0; t < 3; t++) {
+        ctx.beginPath();
+        ctx.moveTo(14 + t * 4, 4);
+        ctx.lineTo(16 + t * 4, 9);
+        ctx.lineTo(18 + t * 4, 4);
+        ctx.closePath();
+        ctx.fill();
+      }
+      drawCartoonEye(ctx, 16, -4, 4.8, false, true);
+      break;
+    }
+
+    case 'angie': {
+      // Crescent-finned tropical Angelfish with feathered angel wing & glowing golden halo!
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(2, -25, 13, 4, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Veil top & bottom fins
+      ctx.fillStyle = '#fef9c3';
+      ctx.strokeStyle = '#854d0e';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(-4, -10);
+      ctx.quadraticCurveTo(-18, -28, -24, -22);
+      ctx.quadraticCurveTo(-12, -8, -10, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-4, 10);
+      ctx.quadraticCurveTo(-18, 28, -24, 22);
+      ctx.quadraticCurveTo(-12, 8, -10, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Diamond angelfish body
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.moveTo(-14, 0);
+      ctx.quadraticCurveTo(2, -20, 20, 0);
+      ctx.quadraticCurveTo(2, 20, -14, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Feathered angel wing
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.ellipse(-3, 2, 10, 6, -0.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      drawCartoonEye(ctx, 10, -3, 4.8, false, false);
+      break;
+    }
+
+    case 'presto': {
+      // Wizard Tadpole: round violet tadpole with wiggly tail & tall starry wizard hat!
+      const tailWig = Math.sin(time * 10 + p.phase) * 5;
+      ctx.fillStyle = '#c084fc';
+      ctx.strokeStyle = '#3b0764';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(-12, 2);
+      ctx.quadraticCurveTo(-24, -6 + tailWig, -32, 2);
+      ctx.quadraticCurveTo(-24, 10 + tailWig, -12, 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Round tadpole body
+      ctx.fillStyle = '#a855f7';
+      ctx.beginPath();
+      ctx.arc(2, 2, 15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Starry Wizard Hat
+      ctx.fillStyle = '#6b21a8';
+      ctx.strokeStyle = '#facc15';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-14, -10);
+      ctx.lineTo(2, -33);
+      ctx.lineTo(18, -10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(2, -10, 18, 4.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      drawCartoonEye(ctx, 8, 0, 4.8, false, false);
+      break;
+    }
+
+    case 'brinkley': {
+      // Adorable Scuba Elephant with brass diving dome, floppy ear & trunk snorkel!
+      ctx.fillStyle = '#94a3b8';
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 2.6;
+      // Chubby body
+      ctx.beginPath();
+      ctx.ellipse(-6, 4, 18, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Floppy ear
+      ctx.beginPath();
+      ctx.ellipse(-6, -2, 8, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Glass dome scuba helmet
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.55)';
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(10, -4, 15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Trunk snorkel sticking out
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(16, -2);
+      ctx.quadraticCurveTo(30, -2, 31, -15);
+      ctx.stroke();
+      drawCartoonEye(ctx, 13, -7, 4.5, false, false);
+      break;
+    }
+
+    case 'nostradamus': {
+      // Giant pink-peach Nose Fish with nostril, bushy white mustache & tiny mint fins!
+      ctx.save();
+      ctx.translate(-18, 2);
+      ctx.rotate(finWag);
+      ctx.fillStyle = '#86efac';
+      ctx.strokeStyle = '#14532d';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-12, -10);
+      ctx.lineTo(-12, 10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Bulbous nose silhouette
+      ctx.fillStyle = '#fda4af';
+      ctx.strokeStyle = '#881337';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(-18, 0);
+      ctx.quadraticCurveTo(-14, -17, 4, -14);
+      ctx.quadraticCurveTo(28, -6, 28, 8);
+      ctx.quadraticCurveTo(26, 18, 8, 16);
+      ctx.quadraticCurveTo(-16, 16, -18, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Nostril & bushy white brow
+      ctx.fillStyle = '#4c0519';
+      ctx.beginPath();
+      ctx.ellipse(18, 9, 4, 2.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(-2, -12);
+      ctx.quadraticCurveTo(6, -18, 14, -11);
+      ctx.stroke();
+      drawCartoonEye(ctx, 7, -6, 4.5, false, false);
+      break;
+    }
+
+    case 'stanley': {
+      // Undulating emerald Sea Serpent with golden belly & spiky crest!
+      const u1 = Math.sin(time * 6 + p.phase) * 5;
+      const u2 = Math.cos(time * 6 + p.phase) * 5;
+      // Crest spikes
+      ctx.fillStyle = '#fde047';
+      ctx.strokeStyle = '#064e3b';
+      ctx.lineWidth = 2;
+      [-14, 0, 12].forEach((sx, idx) => {
+        const sy = idx === 1 ? -10 + u2 : -6 + u1;
+        ctx.beginPath();
+        ctx.moveTo(sx - 4, sy);
+        ctx.lineTo(sx, sy - 9);
+        ctx.lineTo(sx + 4, sy);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // Serpentine body
+      ctx.strokeStyle = '#064e3b';
+      ctx.lineWidth = 14;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-28, u1);
+      ctx.quadraticCurveTo(-12, -14 + u2, 2, 2 + u1);
+      ctx.quadraticCurveTo(14, 14, 22, -6);
+      ctx.stroke();
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 10;
+      ctx.stroke();
+
+      // Dragon head
+      ctx.fillStyle = '#10b981';
+      ctx.strokeStyle = '#064e3b';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.ellipse(24, -8, 10, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      drawCartoonEye(ctx, 27, -10, 4.2, false, false);
+      break;
+    }
+
     case 'walter': {
-      // Boxer Penguin + spring boxing glove!
+      // Boxer Penguin + red sweatband + spring boxing glove!
       ctx.fillStyle = '#0f172a';
       ctx.strokeStyle = '#020617';
       ctx.lineWidth = 2.5;
@@ -941,6 +2006,9 @@ function drawPet(ctx: CanvasRenderingContext2D, p: PetEntity, time: number, show
       ctx.beginPath();
       ctx.ellipse(3, 3, 11, 16, 0, 0, Math.PI * 2);
       ctx.fill();
+      // Red boxing sweatband
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(-14, -14, 28, 5);
       ctx.fillStyle = '#f97316';
       ctx.beginPath();
       ctx.moveTo(14, -4);
@@ -961,129 +2029,6 @@ function drawPet(ctx: CanvasRenderingContext2D, p: PetEntity, time: number, show
         ctx.arc(52, 0, 12, 0, Math.PI * 2);
         ctx.fill();
       }
-      break;
-    }
-
-    default: {
-      // Distinctive stylized silhouette for all remaining pets (Prego, Zorf, Vert, Rufus, Meryl, Seymour, Shrapnel, Gumbo, Blip, Rhubarb, Nimbus, Gash, Angie, Presto, Brinkley, Nostradamus, Stanley)
-      ctx.fillStyle = meta.primaryColor;
-      ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 2.8;
-
-      if (form === 'rufus' || form === 'rhubarb') {
-        // Crab silhouette with big claws
-        ctx.beginPath();
-        ctx.ellipse(0, 2, 20, 14, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = meta.accentColor;
-        ctx.beginPath();
-        ctx.arc(18, -10, 9, 0, Math.PI * 2);
-        ctx.arc(-18, -8, 7, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-      } else if (form === 'nimbus') {
-        // Wide Manta Ray wings
-        ctx.beginPath();
-        ctx.moveTo(24, 0);
-        ctx.quadraticCurveTo(0, -24, -22, 0);
-        ctx.quadraticCurveTo(0, 14, 24, 0);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      } else if (form === 'vert') {
-        // Skeleton fish ribs
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 22, 14, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.strokeStyle = '#334155';
-        ctx.lineWidth = 2;
-        [-8, -2, 4].forEach((rx) => {
-          ctx.beginPath();
-          ctx.moveTo(rx, -9);
-          ctx.lineTo(rx, 9);
-          ctx.stroke();
-        });
-      } else {
-        // Tail + rounded body
-        ctx.beginPath();
-        ctx.moveTo(-16, 0);
-        ctx.lineTo(-28, -11);
-        ctx.lineTo(-28, 11);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 22, 15, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-      }
-
-      // Signature pet props!
-      if (form === 'gumbo') {
-        // Glowing lantern!
-        ctx.strokeStyle = '#facc15';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(10, -12);
-        ctx.quadraticCurveTo(24, -26, 28, -12);
-        ctx.stroke();
-        ctx.fillStyle = '#fef08a';
-        ctx.beginPath();
-        ctx.arc(28, -10, 6.5, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (form === 'angie') {
-        // Golden Halo!
-        ctx.strokeStyle = '#fde047';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.ellipse(0, -22, 12, 4, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      } else if (form === 'presto') {
-        // Purple Wizard Hat!
-        ctx.fillStyle = '#7e22ce';
-        ctx.strokeStyle = '#facc15';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(-12, -13);
-        ctx.lineTo(0, -32);
-        ctx.lineTo(12, -13);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      } else if (form === 'gash') {
-        // Shark dorsal fin
-        ctx.fillStyle = '#334155';
-        ctx.beginPath();
-        ctx.moveTo(-6, -14);
-        ctx.lineTo(2, -29);
-        ctx.lineTo(10, -14);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      } else if (form === 'meryl') {
-        // Golden mermaid crown hair
-        ctx.fillStyle = '#fde047';
-        ctx.beginPath();
-        ctx.arc(4, -13, 8, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (form === 'shrapnel') {
-        // Antenna
-        ctx.strokeStyle = '#f97316';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(0, -14);
-        ctx.lineTo(0, -25);
-        ctx.stroke();
-        ctx.fillStyle = '#ef4444';
-        ctx.beginPath();
-        ctx.arc(0, -26, 4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      drawCartoonEye(ctx, 10, -4, 5.2, false, form === 'gash');
       break;
     }
   }

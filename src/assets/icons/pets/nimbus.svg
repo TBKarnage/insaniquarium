@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="nbWing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="55%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <!-- Long Whip Tail -->
+  <path d="M44 74 Q24 94 12 114" fill="none" stroke="#1e40af" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Graceful Sweeping Manta Ray Diamond Wings -->
+  <path d="M16 48 Q46 32 70 46 L86 38 Q92 42 86 52 L100 58 Q96 64 88 64 L112 72 Q84 94 46 80 Q24 72 16 48 Z"
+        fill="url(#nbWing)" stroke="#0f172a" stroke-width="4.6" stroke-linejoin="round"/>
+  <!-- Pale Belly & Wing Spots -->
+  <path d="M42 68 Q68 82 90 66 Q72 64 42 68 Z" fill="#e0f2fe"/>
+  <circle cx="48" cy="54" r="4" fill="#dbeafe" fill-opacity="0.7"/>
+  <circle cx="62" cy="50" r="3.5" fill="#dbeafe" fill-opacity="0.7"/>
+  <!-- Friendly Eyes -->
+  <circle cx="80" cy="52" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>
+  <circle cx="81" cy="52" r="2.8" fill="#0f172a"/>
+  <circle cx="94" cy="60" r="5.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>
+  <circle cx="95" cy="60" r="2.6" fill="#0f172a"/>
+</svg>

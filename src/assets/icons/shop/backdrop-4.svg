@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="10" y="16" width="108" height="96" rx="16" fill="#122240" stroke="#020617" stroke-width="5"/>
+  <path d="M12 88 Q64 82 116 88 L116 110 L12 110 Z" fill="#8d6e63"/>
+  <!-- Sunken Pirate Galleon -->
+  <path d="M32 68 L96 62 L86 90 L42 90 Z" fill="#334155" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="64" y1="26" x2="64" y2="66" stroke="#cbd5e1" stroke-width="5"/>
+  <path d="M40 38 L88 38 L82 54 L46 54 Z" fill="#e63946" stroke="#450a0a" stroke-width="3"/>
+</svg>

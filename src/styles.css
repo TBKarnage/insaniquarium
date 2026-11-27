@@ -168,8 +168,16 @@ body,
 }
 
 .shop-slot-icon {
-  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 21px;
   line-height: 1;
+}
+
+.shop-slot-icon img {
+  width: 21px;
+  height: 21px;
 }
 
 .shop-slot-label {
@@ -525,7 +533,7 @@ body,
 }
 
 .pet-card.locked {
-  opacity: 0.45;
+  opacity: 0.72;
   cursor: not-allowed;
 }
 
@@ -681,7 +689,11 @@ body,
     border-radius: 8px;
   }
   .shop-slot-icon {
-    font-size: 15px;
+    height: 18px;
+  }
+  .shop-slot-icon img {
+    width: 18px;
+    height: 18px;
   }
   .shop-slot-label {
     font-size: 8px;

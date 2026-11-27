@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="amBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+  </defs>
+  <!-- Crackling Electric Bolts -->
+  <polygon points="34,26 24,42 34,42 26,56 44,38 34,38" fill="#38bdf8" stroke="#082f49" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="88,20 78,34 86,34 80,46 96,30 88,30" fill="#67e8f9" stroke="#082f49" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Cyan Dorsal Fin Crest along Eel Spine -->
+  <path d="M22 72 Q42 36 64 58 Q86 38 98 54 L94 68 Q74 58 60 72 Q42 58 24 80 Z"
+        fill="#38bdf8" stroke="#082f49" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Sinuous S-Curved Eel Body -->
+  <path d="M16 88 C26 60 44 54 60 72 C74 88 90 80 96 64 C100 54 114 54 114 66 C114 82 94 98 68 88 C48 80 34 88 22 98 C16 102 12 96 16 88 Z"
+        fill="url(#amBody)" stroke="#713f12" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Electric Eye & Zappy Grin -->
+  <circle cx="101" cy="61" r="6.5" fill="#ffffff" stroke="#713f12" stroke-width="2.6"/>
+  <circle cx="103" cy="61" r="3" fill="#0284c7"/>
+  <path d="M98 72 Q106 75 112 70" fill="none" stroke="#713f12" stroke-width="3" stroke-linecap="round"/>
+</svg>

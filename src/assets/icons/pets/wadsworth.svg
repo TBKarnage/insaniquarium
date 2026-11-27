@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="wdBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="55%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <!-- Water Spout from Blowhole -->
+  <path d="M74 36 Q66 18 54 20 M76 36 Q84 18 96 20" fill="none" stroke="#7dd3fc" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="52" cy="20" r="3.5" fill="#e0f2fe"/>
+  <circle cx="98" cy="20" r="3.5" fill="#e0f2fe"/>
+  <!-- Whale Tail Fluke -->
+  <path d="M26 70 L8 48 C14 58 18 66 16 70 C18 74 14 82 8 92 Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="4.2" stroke-linejoin="round"/>
+  <!-- Main Whale Body -->
+  <path d="M22 70 C24 44 50 36 80 38 C104 40 116 56 114 74 C112 90 92 98 62 96 C40 94 24 84 22 70 Z"
+        fill="url(#wdBody)" stroke="#0f172a" stroke-width="4.8" stroke-linejoin="round"/>
+  <!-- Pleated Cream Whale Belly -->
+  <path d="M40 84 Q74 100 110 80 C102 92 74 99 40 84 Z" fill="#dbeafe"/>
+  <path d="M56 88 L78 88 M62 92 L84 91" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Side Flipper -->
+  <path d="M68 78 C54 84 52 98 66 98 C74 98 76 86 68 78 Z" fill="#3b82f6" stroke="#0f172a" stroke-width="3.6" stroke-linejoin="round"/>
+  <!-- Friendly Eye & Big Whale Smile -->
+  <circle cx="88" cy="60" r="8.5" fill="#ffffff" stroke="#0f172a" stroke-width="3.2"/>
+  <circle cx="90" cy="60" r="4" fill="#0f172a"/>
+  <circle cx="88" cy="58" r="1.8" fill="#ffffff"/>
+  <path d="M88 76 Q102 80 111 72" fill="none" stroke="#0f172a" stroke-width="3.6" stroke-linecap="round"/>
+</svg>

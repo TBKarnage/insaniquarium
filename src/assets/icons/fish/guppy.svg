@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="gBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff078"/>
+      <stop offset="48%" stop-color="#ff9f1c"/>
+      <stop offset="100%" stop-color="#d95300"/>
+    </linearGradient>
+    <linearGradient id="gFin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffb703"/>
+      <stop offset="100%" stop-color="#fb5607"/>
+    </linearGradient>
+  </defs>
+  <!-- Tail Fin -->
+  <path d="M36 66 C18 42 10 46 16 66 C10 86 18 90 36 66 Z" fill="url(#gFin)" stroke="#4a1c00" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Dorsal Fin -->
+  <path d="M52 38 C60 18 82 20 86 40 Z" fill="url(#gFin)" stroke="#4a1c00" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Belly Fin -->
+  <path d="M58 92 C54 108 72 108 74 91 Z" fill="url(#gFin)" stroke="#4a1c00" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Main Plump Body -->
+  <ellipse cx="72" cy="65" rx="38" ry="29" fill="url(#gBody)" stroke="#4a1c00" stroke-width="5"/>
+  <!-- Specular Highlight -->
+  <ellipse cx="66" cy="48" rx="20" ry="7.5" fill="#fffbeb" fill-opacity="0.65"/>
+  <!-- Cute Pectoral Fin -->
+  <path d="M68 70 C54 68 52 84 66 84 C72 84 74 75 68 70 Z" fill="#ffb703" stroke="#4a1c00" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Big Cartoon Eye -->
+  <circle cx="91" cy="57" r="10.5" fill="#ffffff" stroke="#4a1c00" stroke-width="3.8"/>
+  <circle cx="94" cy="57" r="5" fill="#111827"/>
+  <circle cx="92" cy="54" r="2.2" fill="#ffffff"/>
+  <!-- Happy Smile -->
+  <path d="M96 74 Q103 78 107 71" fill="none" stroke="#4a1c00" stroke-width="3.8" stroke-linecap="round"/>
+</svg>

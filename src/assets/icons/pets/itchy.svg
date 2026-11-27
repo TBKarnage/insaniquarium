@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="itBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="60%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+  </defs>
+  <!-- Forked Tail -->
+  <path d="M26 70 L8 46 L18 70 L8 94 Z" fill="#0369a1" stroke="#082f49" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Tall Sailfish Dorsal Fin -->
+  <path d="M34 52 C42 18 62 16 70 48 Z" fill="#0284c7" stroke="#082f49" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M46 46 L52 24 M58 46 L62 28" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Sleek Swordfish Body + Long Sword Snout -->
+  <path d="M24 70 C28 50 56 44 84 56 L122 66 L84 74 C60 88 28 84 24 70 Z"
+        fill="url(#itBody)" stroke="#082f49" stroke-width="4.8" stroke-linejoin="round"/>
+  <!-- Crimson War Stripe -->
+  <path d="M36 66 Q64 62 96 66" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+  <!-- Pectoral Fin -->
+  <path d="M62 72 L46 88 L64 84 Z" fill="#38bdf8" stroke="#082f49" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Fierce Eye -->
+  <circle cx="80" cy="60" r="8.5" fill="#ffffff" stroke="#082f49" stroke-width="3.2"/>
+  <circle cx="83" cy="60" r="4" fill="#0f172a"/>
+  <circle cx="81" cy="58" r="1.8" fill="#ffffff"/>
+  <path d="M72 50 L88 54" stroke="#082f49" stroke-width="3.8" stroke-linecap="round"/>
+</svg>

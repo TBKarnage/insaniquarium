@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="egGrad" cx="38%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="40%" stop-color="#fde047"/>
+      <stop offset="80%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </radialGradient>
+  </defs>
+  <!-- Golden Mystery Egg -->
+  <path d="M64 16 C92 16 106 54 106 80 C106 104 88 114 64 114 C40 114 22 104 22 80 C22 54 36 16 64 16 Z"
+        fill="url(#egGrad)" stroke="#451a03" stroke-width="5"/>
+  <!-- Glossy Highlight -->
+  <ellipse cx="48" cy="44" rx="10" ry="18" fill="#ffffff" fill-opacity="0.58" transform="rotate(-18 48 44)"/>
+  <!-- Glowing Crack -->
+  <path d="M27 72 L46 62 L58 76 L76 60 L90 74 L103 64" fill="none" stroke="#38bdf8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27 72 L46 62 L58 76 L76 60 L90 74 L103 64" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sparkle -->
+  <polygon points="64,86 67,92 73,93 68,97 69,103 64,100 59,103 60,97 55,93 61,92" fill="#fffbeb" stroke="#78350f" stroke-width="2"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="10" y="16" width="108" height="96" rx="16" fill="#1a0b38" stroke="#090314" stroke-width="5"/>
+  <path d="M12 88 Q64 82 116 88 L116 110 L12 110 Z" fill="#4c2c69"/>
+  <!-- Cyrax Neon Bio-Rings -->
+  <circle cx="64" cy="56" r="24" fill="none" stroke="#a855f7" stroke-width="5"/>
+  <circle cx="64" cy="56" r="14" fill="#4ade80" stroke="#14532d" stroke-width="3.5"/>
+  <circle cx="64" cy="56" r="5" fill="#dc2626"/>
+</svg>

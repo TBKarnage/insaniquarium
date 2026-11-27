@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ALL_PET_IDS, PET_CATALOG } from '../game/data';
 import type { PetId } from '../game/types';
-import { PetBadge } from './PetPortrait';
+import { FishBadge, PetBadge } from './PetPortrait';
 
 interface PetSelectModalProps {
   title: string;
@@ -62,7 +62,7 @@ export const PetSelectModal: React.FC<PetSelectModalProps> = ({
             className="panel-box"
             style={{ display: 'flex', alignItems: 'center', gap: 12, borderColor: '#fde047' }}
           >
-            <PetBadge petId={inspectPet} size={50} />
+            <PetBadge petId={inspectPet} size={58} />
             <div>
               <div style={{ fontWeight: 900, fontSize: 15, color: '#fef08a' }}>
                 {inspectMeta.name}{' '}
@@ -86,7 +86,7 @@ export const PetSelectModal: React.FC<PetSelectModalProps> = ({
                   className={`pet-card ${isSelected ? 'selected' : ''} ${!isUnlocked ? 'locked' : ''}`}
                   onClick={() => togglePet(pid)}
                 >
-                  <PetBadge petId={pid} size={38} />
+                  <PetBadge petId={pid} size={46} />
                   <div style={{ fontWeight: 900, fontSize: 12, marginTop: 4 }}>{meta.name}</div>
                   <div style={{ fontSize: 10, opacity: 0.78 }}>
                     {isUnlocked ? meta.species : `🔒 ${meta.unlockLabel}`}
@@ -110,7 +110,7 @@ export const PetSelectModal: React.FC<PetSelectModalProps> = ({
               style={{ fontSize: 14, padding: '8px 18px' }}
               onClick={() => onConfirm(selected)}
             >
-              🐠 Start Tank!
+              <FishBadge species="guppy" size={18} /> Start Tank!
             </button>
           )}
         </div>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="nkPearl" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </radialGradient>
+    <linearGradient id="nkShell" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff"/>
+      <stop offset="100%" stop-color="#9333ea"/>
+    </linearGradient>
+  </defs>
+  <!-- Top Open Shell -->
+  <path d="M20 70 C18 32 46 18 76 22 C98 25 110 42 104 58 L26 72 Z"
+        fill="url(#nkShell)" stroke="#3b0764" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M36 62 L46 28 M56 60 L66 24 M76 58 L88 30" stroke="#7e22ce" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Velvety Inner Cushion -->
+  <ellipse cx="64" cy="76" rx="40" ry="16" fill="#581c87"/>
+  <!-- Luminous Glowing Pearl -->
+  <circle cx="64" cy="64" r="22" fill="#fde68a" fill-opacity="0.35"/>
+  <circle cx="64" cy="64" r="16" fill="url(#nkPearl)" stroke="#b45309" stroke-width="3.5"/>
+  <circle cx="58" cy="58" r="5" fill="#ffffff" fill-opacity="0.85"/>
+  <!-- Bottom Scalloped Shell -->
+  <path d="M18 74 C24 98 46 108 66 108 C88 108 108 96 112 74 Q64 88 18 74 Z"
+        fill="#c084fc" stroke="#3b0764" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M38 86 L42 103 M64 90 L64 107 M90 86 L86 103" stroke="#581c87" stroke-width="3" stroke-linecap="round"/>
+  <!-- Cute Eyes on Shell -->
+  <circle cx="52" cy="91" r="4.5" fill="#ffffff" stroke="#3b0764" stroke-width="2"/>
+  <circle cx="53" cy="91" r="2" fill="#1e1b4b"/>
+  <circle cx="76" cy="91" r="4.5" fill="#ffffff" stroke="#3b0764" stroke-width="2"/>
+  <circle cx="75" cy="91" r="2" fill="#1e1b4b"/>
+</svg>

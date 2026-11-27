@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Mega Fish Food Capsule -->
+  <g transform="rotate(-24 64 64)">
+    <rect x="20" y="42" width="88" height="44" rx="22" fill="#f43f5e" stroke="#4c0519" stroke-width="5"/>
+    <path d="M64 42 H86 C98 42 108 52 108 64 C108 76 98 86 86 86 H64 Z" fill="#fef08a" stroke="#4c0519" stroke-width="5"/>
+    <ellipse cx="44" cy="54" rx="14" ry="5" fill="#ffffff" fill-opacity="0.55"/>
+  </g>
+  <!-- Sparkle Plus -->
+  <polygon points="96,20 100,28 108,32 100,36 96,44 92,36 84,32 92,28" fill="#4ade80" stroke="#14532d" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

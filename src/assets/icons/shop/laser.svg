@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Laser Beam Streak -->
+  <line x1="88" y1="42" x2="118" y2="26" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
+  <line x1="88" y1="42" x2="118" y2="26" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="116,18 119,25 126,26 120,31 122,38 116,34 110,38 112,31 106,26 113,25" fill="#fde047"/>
+  <!-- Sci-Fi Laser Blaster -->
+  <g transform="rotate(-24 56 64)">
+    <!-- Handle -->
+    <path d="M36 68 L28 102 L48 102 L54 70 Z" fill="#0284c7" stroke="#082f49" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Body -->
+    <rect x="22" y="44" width="66" height="28" rx="12" fill="#e2e8f0" stroke="#082f49" stroke-width="4.5"/>
+    <!-- Energy Core -->
+    <rect x="42" y="50" width="24" height="14" rx="5" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>
+    <!-- Barrel Tip -->
+    <rect x="86" y="50" width="14" height="16" rx="4" fill="#38bdf8" stroke="#082f49" stroke-width="4"/>
+  </g>
+</svg>

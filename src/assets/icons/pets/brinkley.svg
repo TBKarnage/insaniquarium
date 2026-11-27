@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Chubby Elephant Body & Flippers -->
+  <ellipse cx="48" cy="82" rx="28" ry="24" fill="#94a3b8" stroke="#1e293b" stroke-width="4.5"/>
+  <!-- Floppy Ear -->
+  <ellipse cx="52" cy="56" rx="18" ry="22" fill="#94a3b8" stroke="#1e293b" stroke-width="4.2"/>
+  <ellipse cx="52" cy="58" rx="10" ry="14" fill="#fda4af"/>
+  <!-- Elephant Legs -->
+  <rect x="30" y="94" width="14" height="16" rx="6" fill="#64748b" stroke="#1e293b" stroke-width="3.8"/>
+  <rect x="54" y="94" width="14" height="16" rx="6" fill="#64748b" stroke="#1e293b" stroke-width="3.8"/>
+  <!-- Brass Scuba Collar -->
+  <rect x="56" y="70" width="38" height="12" rx="6" fill="#f59e0b" stroke="#451a03" stroke-width="3.8"/>
+  <!-- Scuba Glass Dome Helmet -->
+  <circle cx="76" cy="48" r="27" fill="#bae6fd" fill-opacity="0.45" stroke="#f59e0b" stroke-width="5"/>
+  <!-- Elephant Head Inside Dome -->
+  <circle cx="76" cy="50" r="19" fill="#94a3b8" stroke="#1e293b" stroke-width="3.8"/>
+  <!-- Curved Trunk sticking out like snorkel! -->
+  <path d="M90 54 Q112 52 114 34" fill="none" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/>
+  <path d="M90 54 Q112 52 114 34" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="114" cy="33" r="6" fill="#f59e0b" stroke="#451a03" stroke-width="2.5"/>
+  <!-- Helmet Glare -->
+  <path d="M58 34 Q68 24 84 28" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-opacity="0.75"/>
+  <!-- Cute Eye -->
+  <circle cx="80" cy="46" r="5.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="81.5" cy="46" r="2.5" fill="#0f172a"/>
+</svg>

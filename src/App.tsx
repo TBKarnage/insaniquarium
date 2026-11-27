@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { FishBadge, PetBadge } from './components/PetPortrait';
 import { PetSelectModal } from './components/PetSelectModal';
 import { SettingsModal } from './components/SettingsModal';
 import { TankView } from './components/TankView';
@@ -55,7 +56,7 @@ export const App: React.FC = () => {
       selectedPets: [],
       virtualTank: {
         fish: [],
-        pets: ['stinky', 'clyde', 'meryl'],
+        pets: ['stinky', 'zorf', 'clyde', 'meryl'],
         backdrop: selectedMenuTank,
         bubbulator: true,
         alienAttractor: false,
@@ -318,7 +319,7 @@ export const App: React.FC = () => {
               onClick={() => requestStartMode('adventure', selectedMenuTank, selectedMenuLevel)}
             >
               <span className="mode-card-title">
-                🐠 Adventure Mode —{' '}
+                <FishBadge species="guppy" size={26} /> Adventure Mode —{' '}
                 {selectedMenuTank === 5
                   ? 'Tank 5: Dr. Cyrax'
                   : `Tank ${selectedMenuTank}-${selectedMenuLevel}`}
@@ -366,9 +367,11 @@ export const App: React.FC = () => {
               className="mode-card-btn"
               onClick={() => setEncyclopediaOpen(true)}
             >
-              <span className="mode-card-title">🐾 Hall of Pets ({unlockedPets.length}/24)</span>
+              <span className="mode-card-title">
+                <PetBadge petId="zorf" size={26} /> Hall of Pets ({unlockedPets.length}/24)
+              </span>
               <span className="mode-card-desc">
-                Inspect Stinky, Niko, Itchy, Prego, Wadsworth, Amp, Gash, Angie, Presto & more!
+                Inspect Stinky, Niko, Itchy, Prego, Zorf, Wadsworth, Amp, Gash, Angie, Presto & more!
               </span>
             </button>
           </div>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="syShell" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#86efac"/>
+      <stop offset="55%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </radialGradient>
+  </defs>
+  <!-- Little Tail -->
+  <path d="M24 72 L10 78 L24 84 Z" fill="#4ade80" stroke="#052e16" stroke-width="3.8" stroke-linejoin="round"/>
+  <!-- Back Paddling Flippers -->
+  <path d="M36 82 C26 96 34 106 46 98 L48 84 Z" fill="#4ade80" stroke="#052e16" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Cute Sea Turtle Head -->
+  <path d="M84 54 C96 42 114 44 116 58 C118 70 104 78 88 74 Z" fill="#86efac" stroke="#052e16" stroke-width="4.4" stroke-linejoin="round"/>
+  <!-- Domed Turtle Shell -->
+  <path d="M22 72 C24 38 46 28 64 28 C82 28 96 44 96 72 C96 82 22 82 22 72 Z"
+        fill="url(#syShell)" stroke="#052e16" stroke-width="4.8" stroke-linejoin="round"/>
+  <!-- Golden-Lime Scute Pattern -->
+  <polygon points="56,36 70,36 76,50 64,60 50,50" fill="#4ade80" stroke="#14532d" stroke-width="3"/>
+  <path d="M34 52 L50 50 M76 50 L90 56 M44 68 L64 60 L82 68" stroke="#14532d" stroke-width="3" stroke-linecap="round"/>
+  <!-- Cream Shell Rim -->
+  <path d="M22 74 Q60 84 96 74" fill="none" stroke="#fef08a" stroke-width="6" stroke-linecap="round"/>
+  <!-- Front Sweeping Sea Flipper -->
+  <path d="M68 78 C64 98 76 110 88 100 C88 90 80 80 68 78 Z" fill="#4ade80" stroke="#052e16" stroke-width="4.2" stroke-linejoin="round"/>
+  <!-- Turtle Eye & Calm Smile -->
+  <circle cx="103" cy="54" r="6.5" fill="#ffffff" stroke="#052e16" stroke-width="2.8"/>
+  <circle cx="105" cy="54" r="3" fill="#052e16"/>
+  <circle cx="104" cy="52" r="1.3" fill="#ffffff"/>
+  <path d="M102 66 Q108 68 112 63" fill="none" stroke="#052e16" stroke-width="3" stroke-linecap="round"/>
+</svg>

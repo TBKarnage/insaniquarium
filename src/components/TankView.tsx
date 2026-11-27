@@ -25,7 +25,7 @@ import { renderGame } from '../game/renderer';
 import type { GameMode, GameState, PetId, ShopSlot } from '../game/types';
 import { navigateBackToHub } from '../utils/hubNavigation';
 import type { SaveProfile } from '../utils/storage';
-import { getShopActionIcon, PetBadge } from './PetPortrait';
+import { FishBadge, ItemIcon, PetBadge, ShopActionIcon } from './PetPortrait';
 import { VirtualStoreModal } from './VirtualStoreModal';
 
 interface TankViewProps {
@@ -443,16 +443,16 @@ export const TankView: React.FC<TankViewProps> = ({
               🛒 Store
             </button>
             <button type="button" className="hud-btn" onClick={() => handleVirtualExoticFeed('guppy')}>
-              🐠 +Guppy
+              <FishBadge species="guppy" size={18} /> +Guppy
             </button>
             <button type="button" className="hud-btn" onClick={() => handleVirtualExoticFeed('star')}>
-              ⭐ +Star
+              <ItemIcon kind="star" size={16} alt="Star" /> +Star
             </button>
             <button type="button" className="hud-btn" onClick={() => handleVirtualExoticFeed('beetle')}>
-              🪲 +Beetle
+              <ItemIcon kind="beetle" size={16} alt="Beetle" /> +Beetle
             </button>
             <button type="button" className="hud-btn" onClick={() => handleVirtualExoticFeed('carnivore')}>
-              🦈 +Carnivore
+              <FishBadge species="carnivore" size={18} /> +Carnivore
             </button>
           </div>
         ) : mode === 'bonus' ? (
@@ -479,7 +479,9 @@ export const TankView: React.FC<TankViewProps> = ({
                   title={`${slot.label} ($${slot.cost})`}
                 >
                   {slot.badge && <span className="shop-slot-badge">{slot.badge}</span>}
-                  <span className="shop-slot-icon">{getShopActionIcon(slot.action)}</span>
+                  <span className="shop-slot-icon">
+                    <ShopActionIcon action={slot.action} size={20} label={slot.label} />
+                  </span>
                   <span className="shop-slot-label">{slot.shortLabel}</span>
                   <span className="shop-slot-price">
                     {slot.maxed ? 'MAX' : slot.locked ? 'LOCKED' : `$${slot.cost}`}
@@ -606,7 +608,7 @@ export const TankView: React.FC<TankViewProps> = ({
                           setHud((p) => ({ ...p, prestoPickerOpen: false }));
                         }}
                       >
-                        <PetBadge petId={pid} size={36} />
+                        <PetBadge petId={pid} size={42} />
                         <div style={{ fontWeight: 900, fontSize: 12, marginTop: 4 }}>
                           {PET_CATALOG[pid].name}
                         </div>
@@ -628,7 +630,7 @@ export const TankView: React.FC<TankViewProps> = ({
                 </h2>
               </div>
               <div className="modal-body" style={{ alignItems: 'center', textAlign: 'center' }}>
-                <PetBadge petId={cfg.unlockPet} size={74} />
+                <PetBadge petId={cfg.unlockPet} size={82} />
                 <div style={{ fontSize: 22, fontWeight: 900, color: '#fde047' }}>
                   {unlockedPetMeta.name} the {unlockedPetMeta.species}!
                 </div>

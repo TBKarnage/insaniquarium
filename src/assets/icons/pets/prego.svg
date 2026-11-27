@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="pgBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbcfe8"/>
+      <stop offset="50%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#db2777"/>
+    </linearGradient>
+  </defs>
+  <!-- Ruffled Tail Fin -->
+  <path d="M32 68 C14 44 10 52 16 68 C10 84 14 92 32 68 Z" fill="#f9a8d4" stroke="#500724" stroke-width="4.2" stroke-linejoin="round"/>
+  <!-- Plump Momma Fish Body -->
+  <ellipse cx="64" cy="68" rx="36" ry="28" fill="url(#pgBody)" stroke="#500724" stroke-width="4.8"/>
+  <!-- Warm Belly Highlight -->
+  <ellipse cx="62" cy="80" rx="22" ry="11" fill="#fce7f3" fill-opacity="0.7"/>
+  <!-- Cute Golden Bow on Head -->
+  <path d="M62 38 L50 26 L56 42 Z M62 38 L76 26 L70 42 Z" fill="#fde047" stroke="#500724" stroke-width="3.2" stroke-linejoin="round"/>
+  <circle cx="63" cy="39" r="5" fill="#f59e0b" stroke="#500724" stroke-width="2.5"/>
+  <!-- Eye + Eyelashes -->
+  <circle cx="81" cy="59" r="8.5" fill="#ffffff" stroke="#500724" stroke-width="3.2"/>
+  <circle cx="84" cy="59" r="4.2" fill="#1e293b"/>
+  <circle cx="82" cy="57" r="1.8" fill="#ffffff"/>
+  <path d="M76 50 L72 45 M82 49 L81 43" stroke="#500724" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Rosy Cheek & Smile -->
+  <circle cx="76" cy="70" r="4" fill="#fb7185" fill-opacity="0.7"/>
+  <path d="M87 73 Q93 77 96 71" fill="none" stroke="#500724" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Tiny Baby Guppy Bubble beside Prego! -->
+  <g transform="translate(104, 92)">
+    <path d="M-10 0 L-18 -7 L-18 7 Z" fill="#fb923c" stroke="#431407" stroke-width="2.5" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="11" ry="8" fill="#fdba74" stroke="#431407" stroke-width="2.8"/>
+    <circle cx="5" cy="-2" r="3" fill="#ffffff" stroke="#431407" stroke-width="1.5"/>
+    <circle cx="6" cy="-2" r="1.4" fill="#1e293b"/>
+  </g>
+</svg>

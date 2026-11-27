@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="mrTail" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="65%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#115e59"/>
+    </linearGradient>
+    <linearGradient id="mrHair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <!-- Flowing Golden Back Hair -->
+  <path d="M40 34 C24 38 22 66 36 74 C44 64 46 48 46 34 Z" fill="url(#mrHair)" stroke="#78350f" stroke-width="3.8" stroke-linejoin="round"/>
+  <!-- Shimmering Mermaid Tail & Crescent Fluke -->
+  <path d="M56 76 C58 94 74 104 94 96 L112 84 L106 102 L116 114 L92 108 C64 114 40 98 42 74 Z"
+        fill="url(#mrTail)" stroke="#042f2e" stroke-width="4.4" stroke-linejoin="round"/>
+  <!-- Torso & Arms -->
+  <path d="M44 54 C44 48 64 48 64 54 L62 76 L42 76 Z" fill="#fed7aa" stroke="#7c2d12" stroke-width="3.8" stroke-linejoin="round"/>
+  <!-- Seashell Top -->
+  <ellipse cx="48" cy="60" rx="6" ry="5" fill="#c084fc" stroke="#4c1d95" stroke-width="2.5"/>
+  <ellipse cx="59" cy="60" rx="6" ry="5" fill="#c084fc" stroke="#4c1d95" stroke-width="2.5"/>
+  <!-- Head -->
+  <circle cx="55" cy="36" r="17" fill="#fed7aa" stroke="#7c2d12" stroke-width="4"/>
+  <!-- Golden Hair Bangs & Starfish Clip -->
+  <path d="M38 34 C38 18 72 16 74 34 C66 26 50 26 38 34 Z" fill="url(#mrHair)" stroke="#78350f" stroke-width="3.6" stroke-linejoin="round"/>
+  <polygon points="40,22 43,27 48,28 44,31 45,36 40,33 35,36 36,31 32,28 37,27" fill="#fb7185" stroke="#881337" stroke-width="2"/>
+  <!-- Singing Smile & Eyes -->
+  <circle cx="51" cy="36" r="3" fill="#0f172a"/>
+  <circle cx="64" cy="36" r="3" fill="#0f172a"/>
+  <path d="M53 44 Q58 49 63 44" fill="none" stroke="#9f1239" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Musical Note -->
+  <path d="M88 30 L88 46 M88 30 L102 26 L102 42" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="84" cy="48" r="5" fill="#fde047"/>
+  <circle cx="98" cy="44" r="5" fill="#fde047"/>
+</svg>

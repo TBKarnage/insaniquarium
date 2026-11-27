@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="10" y="16" width="108" height="96" rx="16" fill="#1b4332" stroke="#052e16" stroke-width="5"/>
+  <path d="M12 88 Q64 82 116 88 L116 110 L12 110 Z" fill="#9c8b5e"/>
+  <!-- Sunken Temple Columns -->
+  <rect x="30" y="38" width="16" height="50" fill="#94a3b8" stroke="#334155" stroke-width="3"/>
+  <rect x="56" y="32" width="16" height="56" fill="#94a3b8" stroke="#334155" stroke-width="3"/>
+  <rect x="82" y="46" width="16" height="42" fill="#94a3b8" stroke="#334155" stroke-width="3"/>
+  <rect x="26" y="32" width="52" height="10" rx="3" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+</svg>

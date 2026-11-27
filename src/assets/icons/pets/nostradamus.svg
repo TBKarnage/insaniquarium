@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="nsSkin" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#ffe4e6"/>
+      <stop offset="55%" stop-color="#fda4af"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </radialGradient>
+  </defs>
+  <!-- Dainty Mint Tail & Dorsal Fin -->
+  <path d="M30 66 L10 46 L16 66 L10 86 Z" fill="#86efac" stroke="#14532d" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M46 42 C52 24 68 24 72 42 Z" fill="#86efac" stroke="#14532d" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Iconic Giant Bulbous Nose-Shaped Fish Body! -->
+  <path d="M28 66 C28 42 54 36 74 42 C88 46 106 54 114 66 C120 76 112 92 94 92 C78 92 68 88 54 88 C36 88 28 80 28 66 Z"
+        fill="url(#nsSkin)" stroke="#881337" stroke-width="4.8" stroke-linejoin="round"/>
+  <!-- Giant Nostril & Snot Drop! -->
+  <ellipse cx="98" cy="78" rx="6" ry="4.5" fill="#4c0519"/>
+  <path d="M98 82 Q100 98 95 104 Q90 98 94 84 Z" fill="#86efac" stroke="#166534" stroke-width="2.5"/>
+  <!-- Bushy White Eyebrow & Mustache -->
+  <path d="M64 42 Q76 34 86 44" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M60 76 Q74 68 84 78" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+  <!-- Side Fin -->
+  <path d="M56 76 C44 80 46 92 56 88 Z" fill="#86efac" stroke="#14532d" stroke-width="3.2"/>
+  <!-- Tiny Eyes at Bridge of Nose -->
+  <circle cx="76" cy="52" r="7" fill="#ffffff" stroke="#881337" stroke-width="2.8"/>
+  <circle cx="78" cy="52" r="3.4" fill="#1e293b"/>
+</svg>

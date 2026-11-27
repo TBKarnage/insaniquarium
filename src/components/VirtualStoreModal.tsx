@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ALL_PET_IDS, PET_CATALOG, VIRTUAL_STORE_ITEMS, type VirtualStoreItem } from '../game/data';
 import type { PetId } from '../game/types';
 import type { SaveProfile } from '../utils/storage';
-import { PetBadge } from './PetPortrait';
+import { PetBadge, StoreItemIcon } from './PetPortrait';
 
 interface VirtualStoreModalProps {
   profile: SaveProfile;
@@ -70,9 +70,12 @@ export const VirtualStoreModal: React.FC<VirtualStoreModalProps> = ({
                     className="panel-box setting-row"
                     style={{ padding: '10px 12px' }}
                   >
-                    <div>
-                      <div style={{ fontWeight: 900, fontSize: 14 }}>{item.label}</div>
-                      <div style={{ fontSize: 12, opacity: 0.85 }}>{item.description}</div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <StoreItemIcon item={item} size={42} />
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontWeight: 900, fontSize: 14 }}>{item.label}</div>
+                        <div style={{ fontSize: 12, opacity: 0.85 }}>{item.description}</div>
+                      </div>
                     </div>
                     <button
                       type="button"

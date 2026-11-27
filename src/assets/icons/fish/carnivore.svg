@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="cBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="cRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+  </defs>
+  <!-- Jagged Forked Tail -->
+  <path d="M34 65 L12 42 L20 65 L12 88 Z" fill="url(#cRed)" stroke="#09090b" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Spiky Dorsal Fin -->
+  <path d="M46 40 L56 18 L66 32 L76 16 L84 38 Z" fill="url(#cRed)" stroke="#09090b" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Fierce Piranha Body -->
+  <path d="M32 64 C32 38 66 30 96 42 C110 48 116 62 114 74 C104 92 68 98 38 82 Z" fill="url(#cBody)" stroke="#09090b" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Crimson Belly -->
+  <path d="M44 74 C60 92 94 92 108 75 C88 79 62 78 44 74 Z" fill="url(#cRed)"/>
+  <!-- Spiky Red Pectoral Fin -->
+  <path d="M68 68 L52 78 L62 84 Z" fill="#ef4444" stroke="#09090b" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Open Fang Jaw -->
+  <path d="M84 72 Q100 70 113 73 Q102 89 84 78 Z" fill="#7f1d1d" stroke="#09090b" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="88,73 92,82 96,73" fill="#ffffff"/>
+  <polygon points="97,73 101,83 105,73" fill="#ffffff"/>
+  <polygon points="105,73 109,81 112,73" fill="#ffffff"/>
+  <!-- Angry Eye & Brow -->
+  <circle cx="90" cy="54" r="9.5" fill="#fef08a" stroke="#09090b" stroke-width="3.5"/>
+  <circle cx="93" cy="54" r="4.5" fill="#b91c1c"/>
+  <circle cx="91" cy="51.5" r="2" fill="#ffffff"/>
+  <path d="M80 43 L100 49" stroke="#09090b" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="stBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <!-- Spiky Yellow Dorsal Crest along Humps -->
+  <polygon points="24,68 20,50 34,62" fill="#fde047" stroke="#064e3b" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="46,56 46,38 58,52" fill="#fde047" stroke="#064e3b" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="74,64 78,46 86,60" fill="#fde047" stroke="#064e3b" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Looping Sinuous Sea Serpent Body + Spade Dragon Tail -->
+  <path d="M12 84 L20 68 C26 76 36 58 50 56 C64 54 70 76 82 72 C92 68 88 46 96 36 C104 28 118 34 116 46 C114 54 102 54 100 66 C98 84 82 94 68 84 C56 76 48 76 36 86 C26 94 18 88 12 84 Z"
+        fill="url(#stBody)" stroke="#064e3b" stroke-width="4.6" stroke-linejoin="round"/>
+  <!-- Golden Belly Plates -->
+  <path d="M40 76 Q52 68 62 76" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+  <path d="M74 82 Q88 86 96 72" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+  <!-- Dragon Snout Whiskers -->
+  <path d="M114 44 Q124 38 122 30" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+  <!-- Friendly Serpent Eye & Grin -->
+  <circle cx="104" cy="39" r="5.5" fill="#ffffff" stroke="#064e3b" stroke-width="2.5"/>
+  <circle cx="106" cy="39" r="2.6" fill="#064e3b"/>
+  <path d="M104 49 Q110 51 114 47" fill="none" stroke="#064e3b" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

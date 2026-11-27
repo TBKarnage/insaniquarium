@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="rhShell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="55%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <!-- Striped Walking Crab Legs -->
+  <path d="M44 92 L28 104 L24 112" fill="none" stroke="#ea580c" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M64 94 L62 110" fill="none" stroke="#ea580c" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M94 90 L108 102 L110 112" fill="none" stroke="#ea580c" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Big Spiral Conch Shell on Back! -->
+  <path d="M22 76 C14 44 38 18 68 22 C88 26 98 44 92 68 L26 84 Z"
+        fill="url(#rhShell)" stroke="#7c2d12" stroke-width="4.8" stroke-linejoin="round"/>
+  <!-- Shell Spiral Ridges & Conch Tip -->
+  <path d="M16 62 L28 54 M28 42 L56 32 M44 26 L78 36 M52 54 Q66 44 82 52"
+        fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+  <!-- Cute Orange Hermit Crab Peeking Out Front -->
+  <ellipse cx="78" cy="80" rx="24" ry="18" fill="#fb923c" stroke="#7c2d12" stroke-width="4.5"/>
+  <!-- Symmetrical Small Nipper Claws -->
+  <path d="M56 84 L42 78 C38 72 48 66 52 74 L56 84 Z" fill="#f97316" stroke="#7c2d12" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M98 84 L112 76 C116 70 106 64 102 72 L98 84 Z" fill="#f97316" stroke="#7c2d12" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Tall Hermit Crab Eyes -->
+  <line x1="72" y1="68" x2="70" y2="54" stroke="#c2410c" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="88" y1="68" x2="90" y2="54" stroke="#c2410c" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="70" cy="52" r="7" fill="#ffffff" stroke="#7c2d12" stroke-width="2.8"/>
+  <circle cx="71" cy="52" r="3.2" fill="#1e293b"/>
+  <circle cx="90" cy="52" r="7" fill="#ffffff" stroke="#7c2d12" stroke-width="2.8"/>
+  <circle cx="89" cy="52" r="3.2" fill="#1e293b"/>
+  <!-- Happy Smile -->
+  <path d="M72 82 Q80 87 88 82" fill="none" stroke="#7c2d12" stroke-width="3" stroke-linecap="round"/>
+</svg>

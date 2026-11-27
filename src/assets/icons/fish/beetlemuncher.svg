@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bmBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="55%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <linearGradient id="bmFin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <!-- Crescent Emerald-Gold Tail -->
+  <path d="M32 64 L10 38 L22 64 L10 90 Z" fill="url(#bmFin)" stroke="#022c22" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Sweeping Dorsal Sail Fin -->
+  <path d="M44 40 C54 14 78 16 84 40 Z" fill="url(#bmFin)" stroke="#022c22" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Ventral Fin -->
+  <path d="M52 88 L44 106 L68 90 Z" fill="url(#bmFin)" stroke="#022c22" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Sleek Emerald Body -->
+  <ellipse cx="69" cy="64" rx="41" ry="26" fill="url(#bmBody)" stroke="#022c22" stroke-width="5"/>
+  <!-- Golden Jewel Flank Crest -->
+  <ellipse cx="62" cy="64" rx="20" ry="10" fill="#fde047" stroke="#065f46" stroke-width="2.5"/>
+  <!-- Gold Cheek Stripe -->
+  <path d="M84 56 Q80 68 85 78" fill="none" stroke="#a7f3d0" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Pectoral Fin -->
+  <path d="M66 68 L50 78 L62 84 Z" fill="#34d399" stroke="#022c22" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Eye -->
+  <circle cx="92" cy="56" r="9.5" fill="#ffffff" stroke="#022c22" stroke-width="3.5"/>
+  <circle cx="95" cy="56" r="4.5" fill="#064e3b"/>
+  <circle cx="93" cy="53.5" r="2" fill="#ffffff"/>
+  <!-- Mandible Grin -->
+  <path d="M96 72 Q105 74 109 67" fill="none" stroke="#022c22" stroke-width="3.8" stroke-linecap="round"/>
+</svg>

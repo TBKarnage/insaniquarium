@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="btShell" cx="38%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#e879f9"/>
+      <stop offset="55%" stop-color="#9333ea"/>
+      <stop offset="100%" stop-color="#3b0764"/>
+    </radialGradient>
+  </defs>
+  <!-- Beetle Legs -->
+  <path d="M40 48 L22 36 M36 64 L16 64 M40 80 L22 92" stroke="#1e1b4b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M88 48 L106 36 M92 64 L112 64 M88 80 L106 92" stroke="#1e1b4b" stroke-width="5" stroke-linecap="round"/>
+  <!-- Iridescent Beetle Shell -->
+  <ellipse cx="64" cy="68" rx="30" ry="38" fill="url(#btShell)" stroke="#1e1b4b" stroke-width="5"/>
+  <!-- Teal Jewel Wing Highlight -->
+  <ellipse cx="64" cy="68" rx="16" ry="24" fill="#38bdf8" fill-opacity="0.85"/>
+  <line x1="64" y1="42" x2="64" y2="104" stroke="#1e1b4b" stroke-width="3.5"/>
+  <!-- Head & Antennae -->
+  <path d="M48 34 Q64 20 80 34" fill="#1e1b4b" stroke="#1e1b4b" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M56 26 L46 14 M72 26 L82 14" stroke="#1e1b4b" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Bony Tail Fin Rays -->
+  <path d="M28 64 L10 44 M28 64 L8 64 M28 64 L10 84" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M28 64 L10 44 M28 64 L8 64 M28 64 L10 84" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Dorsal Bone Spines -->
+  <path d="M48 56 L44 34 M58 54 L56 30 M68 54 L68 34" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
+  <!-- Exposed Spine Column -->
+  <line x1="28" y1="64" x2="80" y2="64" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+  <line x1="28" y1="64" x2="80" y2="64" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Curved Skeletal Ribs -->
+  <path d="M44 46 Q40 64 44 84" fill="none" stroke="#334155" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M44 46 Q40 64 44 84" fill="none" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+  <path d="M57 42 Q53 64 57 88" fill="none" stroke="#334155" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M57 42 Q53 64 57 88" fill="none" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 46 Q66 64 70 84" fill="none" stroke="#334155" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M70 46 Q66 64 70 84" fill="none" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+  <!-- Grinning Fish Skull Head -->
+  <path d="M76 46 C76 34 108 36 112 58 C114 70 106 84 90 86 L82 80 L76 80 Z"
+        fill="#f1f5f9" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Hollow Eye Socket -->
+  <circle cx="96" cy="54" r="8.5" fill="#0f172a"/>
+  <circle cx="98" cy="54" r="3" fill="#38bdf8"/>
+  <!-- Skeletal Teeth Grin -->
+  <path d="M84 74 L108 74" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+  <line x1="90" y1="70" x2="90" y2="79" stroke="#1e293b" stroke-width="2.5"/>
+  <line x1="98" y1="70" x2="98" y2="79" stroke="#1e293b" stroke-width="2.5"/>
+</svg>

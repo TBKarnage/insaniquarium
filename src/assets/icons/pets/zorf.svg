@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="zfBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e879f9"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#6b21a8"/>
+    </linearGradient>
+    <linearGradient id="zfFin" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <!-- Fluttering Golden Dorsal Back Fin -->
+  <path d="M48 54 C30 48 26 62 32 70 C28 78 36 84 48 76 Z"
+        fill="url(#zfFin)" stroke="#3b0764" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Spiky Seahorse Crown Crest -->
+  <path d="M52 24 L44 12 L58 18 L64 8 L70 18 L80 14 L74 26 Z"
+        fill="#fde047" stroke="#3b0764" stroke-width="3.6" stroke-linejoin="round"/>
+  <!-- Upright S-Curved Seahorse Body + Long Snout + Tightly Curled Spiral Tail -->
+  <path d="M62 22
+           C76 22 82 32 82 40
+           L106 42
+           C110 42 110 50 105 51
+           L82 52
+           C86 64 88 78 76 90
+           C66 100 62 110 72 113
+           C80 115 86 108 82 101
+           C78 96 72 100 74 105
+           C68 106 66 100 71 96
+           C56 116 44 106 48 88
+           C51 74 44 64 46 50
+           C47 34 50 22 62 22 Z"
+        fill="url(#zfBody)" stroke="#3b0764" stroke-width="4.8" stroke-linejoin="round"/>
+  <!-- Golden Segmented Seahorse Belly Ridges -->
+  <path d="M66 56 Q77 58 80 62" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+  <path d="M64 66 Q78 68 81 73" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+  <path d="M62 76 Q75 79 77 84" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+  <path d="M58 86 Q68 90 70 94" fill="none" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Ear Fin -->
+  <path d="M60 40 C52 38 50 48 58 49 Z" fill="#fde047" stroke="#3b0764" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Cute Seahorse Eye -->
+  <circle cx="72" cy="36" r="7.5" fill="#ffffff" stroke="#3b0764" stroke-width="3"/>
+  <circle cx="74" cy="36" r="3.6" fill="#1e1b4b"/>
+  <circle cx="72.5" cy="34" r="1.5" fill="#ffffff"/>
+</svg>

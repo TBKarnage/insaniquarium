@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="uvBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="55%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#2e1065"/>
+    </linearGradient>
+  </defs>
+  <!-- Dragon Tail -->
+  <path d="M30 68 L8 38 L20 68 L8 98 Z" fill="#5b21b6" stroke="#1e1b4b" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Back Spines -->
+  <polygon points="44,42 52,22 60,40" fill="#2dd4bf" stroke="#1e1b4b" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="60,39 68,20 76,38" fill="#2dd4bf" stroke="#1e1b4b" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Sea Dragon Body -->
+  <ellipse cx="70" cy="68" rx="44" ry="30" fill="url(#uvBody)" stroke="#1e1b4b" stroke-width="5"/>
+  <!-- Swept-Back Golden Horns -->
+  <path d="M74 40 L90 14 L88 42 Z" fill="#fde047" stroke="#1e1b4b" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M84 44 L106 24 L98 48 Z" fill="#facc15" stroke="#1e1b4b" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Glowing Teal Bio-Scales -->
+  <ellipse cx="58" cy="58" rx="18" ry="8" fill="#2dd4bf" fill-opacity="0.88"/>
+  <!-- Winged Pectoral Fin -->
+  <path d="M62 72 L40 94 L66 90 Z" fill="#2dd4bf" stroke="#1e1b4b" stroke-width="3.8" stroke-linejoin="round"/>
+  <!-- Massive Fang Jaw -->
+  <path d="M84 76 Q104 72 114 78 Q102 96 84 85 Z" fill="#4c1d95" stroke="#1e1b4b" stroke-width="3.8"/>
+  <polygon points="86,78 90,87 94,78" fill="#ffffff"/>
+  <polygon points="95,78 99,88 103,78" fill="#ffffff"/>
+  <polygon points="104,78 108,86 111,78" fill="#ffffff"/>
+  <!-- Fierce Eye -->
+  <circle cx="92" cy="58" r="10" fill="#fef08a" stroke="#1e1b4b" stroke-width="3.5"/>
+  <circle cx="95" cy="58" r="5" fill="#dc2626"/>
+  <circle cx="93" cy="55.5" r="2" fill="#ffffff"/>
+  <path d="M82 46 L102 52" stroke="#1e1b4b" stroke-width="4" stroke-linecap="round"/>
+</svg>

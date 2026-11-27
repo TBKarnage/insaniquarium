@@ -196,7 +196,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </button>
         </div>
 
-        <div style={{ display: 'flex', gap: 6, padding: '10px 16px 0' }}>
+        <div className="modal-tabs">
           <button
             type="button"
             className={`hud-btn ${tab === 'general' ? 'gold' : ''}`}
@@ -261,6 +261,30 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     }
                   >
                     {profile.settings.soundEnabled ? 'ON' : 'OFF'}
+                  </button>
+                </div>
+
+                <div className="setting-row" style={{ borderTop: '1px solid rgba(255,255,255,0.12)', marginTop: 6 }}>
+                  <div>
+                    <div style={{ fontWeight: 900 }}>🧲 Coin & Gem Vacuum</div>
+                    <div style={{ fontSize: 12, opacity: 0.8 }}>
+                      Hold & swipe (or tap coin piles) to magnet-collect coins & gems
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className={`hud-btn ${profile.settings.coinVacuum ? 'gold' : ''}`}
+                    onClick={() =>
+                      onUpdateProfile({
+                        ...profile,
+                        settings: {
+                          ...profile.settings,
+                          coinVacuum: !profile.settings.coinVacuum
+                        }
+                      })
+                    }
+                  >
+                    {profile.settings.coinVacuum ? 'ON' : 'OFF'}
                   </button>
                 </div>
 

@@ -289,5 +289,8 @@ export interface GameState {
   bubbulator: boolean;
   alienAttractor: boolean;
   prestoPickerOpen: boolean;
+  vacuumActive: boolean;
+  vacuumX: number;
+  vacuumY: number;
   nextId: number;
 }

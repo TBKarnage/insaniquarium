@@ -7,6 +7,7 @@ import {
   type VirtualStoreItem
 } from '../game/data';
 import {
+  applyCoinVacuum,
   buyShopAction,
   createGameState,
   getShopSlots,
@@ -16,6 +17,7 @@ import {
   spawnFish,
   spawnPet,
   stepGame,
+  stopCoinVacuum,
   TANK_HEIGHT,
   TANK_WIDTH
 } from '../game/engine';
@@ -38,6 +40,7 @@ interface TankViewProps {
   onBonusDone: (shellsEarned: number) => void;
   onTimeTrialDone: (tank: number, finalMoney: number, shellsEarned: number) => void;
   onVirtualUpdateProfile: (next: SaveProfile) => void;
+  onToggleVacuum: () => void;
 }
 
 interface HudSnapshot {
@@ -65,15 +68,27 @@ export const TankView: React.FC<TankViewProps> = ({
   onLevelWon,
   onBonusDone,
   onTimeTrialDone,
-  onVirtualUpdateProfile
+  onVirtualUpdateProfile,
+  onToggleVacuum
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const stateRef = useRef<GameState | null>(null);
   const isPointerDownRef = useRef(false);
+  const pointerDownTimeRef = useRef(0);
+  const pointerDownPosRef = useRef<{ x: number; y: number }>({ x: 480, y: 300 });
+  const pointerDraggedRef = useRef(false);
   const lastFireTimeRef = useRef(0);
   const pointerPosRef = useRef<{ x: number; y: number }>({ x: 480, y: 300 });
+  const coinVacuumRef = useRef(profile.settings.coinVacuum);
   const reportedEndRef = useRef(false);
   const [storeOpen, setStoreOpen] = useState(false);
+
+  useEffect(() => {
+    coinVacuumRef.current = profile.settings.coinVacuum;
+    if (!profile.settings.coinVacuum && stateRef.current) {
+      stopCoinVacuum(stateRef.current);
+    }
+  }, [profile.settings.coinVacuum]);
 
   const [hud, setHud] = useState<HudSnapshot>({
     money: 200,
@@ -129,10 +144,28 @@ export const TankView: React.FC<TankViewProps> = ({
       const canvas = canvasRef.current;
 
       if (gs && canvas) {
+        const pointerHeldMs = now - pointerDownTimeRef.current;
+        const shouldRapidFire =
+          isPointerDownRef.current && gs.aliens.length > 0 && now - lastFireTimeRef.current > 110;
+
         // Hold-to-rapid-fire lasers against aliens on iPad/touch/mouse!
-        if (isPointerDownRef.current && gs.aliens.length > 0 && now - lastFireTimeRef.current > 110) {
+        if (shouldRapidFire) {
           lastFireTimeRef.current = now;
-          handleTankTap(gs, pointerPosRef.current.x, pointerPosRef.current.y);
+          handleTankTap(gs, pointerPosRef.current.x, pointerPosRef.current.y, {
+            coinVacuum: coinVacuumRef.current
+          });
+        }
+
+        // Hold-and-swipe (or press-and-hold) Coin & Gem Vacuum!
+        if (
+          !storeOpen &&
+          isPointerDownRef.current &&
+          coinVacuumRef.current &&
+          (pointerDraggedRef.current || pointerHeldMs >= 160)
+        ) {
+          applyCoinVacuum(gs, pointerPosRef.current.x, pointerPosRef.current.y, dt);
+        } else {
+          stopCoinVacuum(gs);
         }
 
         if (!storeOpen) {
@@ -190,10 +223,15 @@ export const TankView: React.FC<TankViewProps> = ({
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const pos = toTankCoords(e);
     pointerPosRef.current = pos;
+    pointerDownPosRef.current = pos;
+    pointerDownTimeRef.current = performance.now();
+    pointerDraggedRef.current = false;
     isPointerDownRef.current = true;
     lastFireTimeRef.current = performance.now();
     if (stateRef.current) {
-      handleTankTap(stateRef.current, pos.x, pos.y);
+      handleTankTap(stateRef.current, pos.x, pos.y, {
+        coinVacuum: coinVacuumRef.current
+      });
       setHud((prev) => ({
         ...prev,
         money: stateRef.current?.money ?? prev.money,
@@ -205,11 +243,25 @@ export const TankView: React.FC<TankViewProps> = ({
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!isPointerDownRef.current) return;
-    pointerPosRef.current = toTankCoords(e);
+    const pos = toTankCoords(e);
+    pointerPosRef.current = pos;
+    if (!pointerDraggedRef.current) {
+      const moved = Math.hypot(
+        pos.x - pointerDownPosRef.current.x,
+        pos.y - pointerDownPosRef.current.y
+      );
+      if (moved > 10) {
+        pointerDraggedRef.current = true;
+      }
+    }
   };
 
   const handlePointerUp = () => {
     isPointerDownRef.current = false;
+    pointerDraggedRef.current = false;
+    if (stateRef.current) {
+      stopCoinVacuum(stateRef.current);
+    }
   };
 
   const handleSlotBuy = (slot: ShopSlot) => {
@@ -370,18 +422,20 @@ export const TankView: React.FC<TankViewProps> = ({
     <div className="app-shell">
       {/* AUTHENTIC POPCAP METALLIC TOP HUD BAR */}
       <header className="top-hud">
-        <button
-          type="button"
-          className="hud-btn"
-          onClick={navigateBackToHub}
-          title="Return to Games Hub"
-        >
-          ← Hub
-        </button>
+        <div className="hud-group hud-left">
+          <button
+            type="button"
+            className="hud-btn"
+            onClick={navigateBackToHub}
+            title="Return to Games Hub"
+          >
+            ← Hub
+          </button>
 
-        <button type="button" className="hud-btn" onClick={exitWithVirtualSave}>
-          Menu
-        </button>
+          <button type="button" className="hud-btn" onClick={exitWithVirtualSave}>
+            Menu
+          </button>
+        </div>
 
         {mode === 'virtual' ? (
           <div className="shop-strip">
@@ -402,12 +456,12 @@ export const TankView: React.FC<TankViewProps> = ({
             </button>
           </div>
         ) : mode === 'bonus' ? (
-          <div className="shop-strip" style={{ fontWeight: 900, fontSize: 15, color: '#fde047' }}>
+          <div className="shop-strip shop-banner" style={{ color: '#fde047' }}>
             🐚 BONUS SHELL ROUND — ⏱ {formatClock(hud.modeTimer)} — +{hud.shellsEarned} Shells
           </div>
         ) : tank === 5 ? (
-          <div className="shop-strip" style={{ fontWeight: 900, fontSize: 14, color: '#fda4af' }}>
-            👾 FINAL BOSS: DR. CYRAX — Tap rapidly to blast Cyrax & Mini-Sylvesters!
+          <div className="shop-strip shop-banner" style={{ color: '#fda4af' }}>
+            👾 FINAL BOSS: DR. CYRAX — Tap rapidly to blast Cyrax &amp; Mini-Sylvesters!
           </div>
         ) : (
           <div className="shop-strip" aria-label="Tank Shop">
@@ -436,36 +490,53 @@ export const TankView: React.FC<TankViewProps> = ({
           </div>
         )}
 
-        <div className="money-box" aria-label="Money Counter">
-          <span className="money-val">
-            {mode === 'virtual' ? `🐚 ${hud.money.toLocaleString()}` : `$${hud.money.toLocaleString()}`}
-          </span>
-          <span className="money-sub">
-            {mode === 'timetrial'
-              ? `⏱ ${formatClock(hud.modeTimer)}`
-              : mode === 'challenge'
-              ? `CHALLENGE T${tank}`
-              : mode === 'virtual'
-              ? 'VIRTUAL TANK'
-              : tank === 5
-              ? 'TANK 5 BOSS'
-              : `TANK ${tank}-${level}`}
-          </span>
+        <div className="hud-group hud-right">
+          <div className="money-box" aria-label="Money Counter">
+            <span className="money-val">
+              {mode === 'virtual' ? `🐚 ${hud.money.toLocaleString()}` : `$${hud.money.toLocaleString()}`}
+            </span>
+            <span className="money-sub">
+              {mode === 'timetrial'
+                ? `⏱ ${formatClock(hud.modeTimer)}`
+                : mode === 'challenge'
+                ? `CHALLENGE T${tank}`
+                : mode === 'virtual'
+                ? 'VIRTUAL TANK'
+                : tank === 5
+                ? 'TANK 5 BOSS'
+                : `TANK ${tank}-${level}`}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            className={`hud-btn hud-icon-btn ${profile.settings.coinVacuum ? 'gold' : ''}`}
+            onClick={onToggleVacuum}
+            aria-label={profile.settings.coinVacuum ? 'Coin Vacuum ON' : 'Coin Vacuum OFF'}
+            aria-pressed={profile.settings.coinVacuum}
+            title={
+              profile.settings.coinVacuum
+                ? 'Coin & Gem Vacuum: ON (Hold & swipe to magnet-collect!)'
+                : 'Coin & Gem Vacuum: OFF (Tap to turn on)'
+            }
+          >
+            🧲
+          </button>
+
+          <button type="button" className="hud-btn hud-icon-btn" onClick={togglePause} title="Pause">
+            {hud.paused ? '▶' : '⏸'}
+          </button>
+
+          <button
+            type="button"
+            className="hud-btn hud-icon-btn"
+            onClick={onOpenSettings}
+            aria-label="Settings"
+            title="Settings"
+          >
+            ⚙
+          </button>
         </div>
-
-        <button type="button" className="hud-btn" onClick={togglePause} title="Pause">
-          {hud.paused ? '▶' : '⏸'}
-        </button>
-
-        <button
-          type="button"
-          className="hud-btn"
-          onClick={onOpenSettings}
-          aria-label="Settings"
-          title="Settings"
-        >
-          ⚙
-        </button>
       </header>
 
       {/* LIVE UNDERWATER AQUARIUM CANVAS */}

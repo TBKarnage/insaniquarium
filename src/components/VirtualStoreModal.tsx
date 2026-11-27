@@ -33,13 +33,13 @@ export const VirtualStoreModal: React.FC<VirtualStoreModalProps> = ({
             ✕ Close
           </button>
         </div>
-        <div style={{ display: 'flex', gap: 8, padding: '10px 16px 0' }}>
+        <div className="modal-tabs">
           <button
             type="button"
             className={`hud-btn ${tab === 'store' ? 'gold' : ''}`}
             onClick={() => setTab('store')}
           >
-            🛒 Store (Fish, Bonus Pets & Upgrades)
+            🛒 Store
           </button>
           <button
             type="button"
@@ -67,8 +67,8 @@ export const VirtualStoreModal: React.FC<VirtualStoreModalProps> = ({
                 return (
                   <div
                     key={item.id}
-                    className="panel-box"
-                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}
+                    className="panel-box setting-row"
+                    style={{ padding: '10px 12px' }}
                   >
                     <div>
                       <div style={{ fontWeight: 900, fontSize: 14 }}>{item.label}</div>

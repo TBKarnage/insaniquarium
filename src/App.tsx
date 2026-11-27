@@ -233,6 +233,12 @@ export const App: React.FC = () => {
           onBonusDone={handleBonusDone}
           onTimeTrialDone={handleTimeTrialDone}
           onVirtualUpdateProfile={(next) => setProfile(next)}
+          onToggleVacuum={() =>
+            setProfile((prev) => ({
+              ...prev,
+              settings: { ...prev.settings, coinVacuum: !prev.settings.coinVacuum }
+            }))
+          }
         />
         {settingsOpen && (
           <SettingsModal
@@ -413,8 +419,8 @@ export const App: React.FC = () => {
           )}
         </div>
 
-        <div style={{ fontSize: 11.5, color: 'rgba(186,230,253,0.75)', zIndex: 5, textAlign: 'center' }}>
-          Tap tank to drop food • Tap coins/gems to collect • Tap or hold aliens to zap!
+        <div style={{ fontSize: 11.5, color: 'rgba(186,230,253,0.75)', zIndex: 5, textAlign: 'center', marginTop: 8 }}>
+          Tap tank to drop food • Tap or hold &amp; swipe to vacuum coins/gems • Tap or hold aliens to zap!
         </div>
       </div>
 

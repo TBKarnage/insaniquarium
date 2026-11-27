@@ -165,6 +165,43 @@ export function renderGame(ctx: CanvasRenderingContext2D, state: GameState): voi
     ctx.restore();
   });
 
+  // 11b. Coin & Gem Vacuum Vortex Visual
+  if (state.vacuumActive) {
+    ctx.save();
+    ctx.translate(state.vacuumX, state.vacuumY);
+    const pulse = 0.5 + 0.5 * Math.sin(time * 12);
+    const outerR = 62 + pulse * 10;
+
+    // Soft glowing magnetic field
+    const grad = ctx.createRadialGradient(0, 0, 6, 0, 0, outerR);
+    grad.addColorStop(0, 'rgba(253, 224, 71, 0.34)');
+    grad.addColorStop(0.55, 'rgba(56, 189, 248, 0.22)');
+    grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(0, 0, outerR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Swirling suction arcs
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 3; i++) {
+      const startA = time * 5.2 + (i * Math.PI * 2) / 3;
+      ctx.strokeStyle = i % 2 === 0 ? 'rgba(103, 232, 249, 0.85)' : 'rgba(253, 224, 71, 0.85)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(0, 0, 28 + (i % 2) * 14, startA, startA + 1.25);
+      ctx.stroke();
+    }
+
+    // Center magnet core ring
+    ctx.strokeStyle = '#fef08a';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.arc(0, 0, 12 + pulse * 3, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
   // 12. Particles
   state.particles.forEach((p) => {
     const alpha = Math.max(0, 1 - p.life / p.maxLife);

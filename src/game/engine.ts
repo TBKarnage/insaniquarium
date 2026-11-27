@@ -302,6 +302,9 @@ export function createGameState(opts: {
     bubbulator: opts.mode === 'virtual' ? opts.virtualTank?.bubbulator ?? false : false,
     alienAttractor: opts.mode === 'virtual' ? opts.virtualTank?.alienAttractor ?? false : false,
     prestoPickerOpen: false,
+    vacuumActive: false,
+    vacuumX: TANK_WIDTH * 0.5,
+    vacuumY: TANK_HEIGHT * 0.5,
     nextId: 1
   };
 
@@ -857,7 +860,12 @@ export function triggerFishDrop(state: GameState, fish: FishEntity): void {
   }
 }
 
-export function handleTankTap(state: GameState, x: number, y: number): void {
+export function handleTankTap(
+  state: GameState,
+  x: number,
+  y: number,
+  opts?: { coinVacuum?: boolean }
+): void {
   if (state.status !== 'playing' || state.paused) return;
   soundEngine.unlock();
 
@@ -943,21 +951,82 @@ export function handleTankTap(state: GameState, x: number, y: number): void {
     }
   }
 
-  // 4. Check Collectible Drops (generous touch radius for iPad/phone!)
+  // 4. Check Collectible Drops (generous touch radius for iPad/phone; vacuum grabs nearby cluster!)
+  const tapRadius = opts?.coinVacuum ? 58 : 44;
+  let collectedAny = false;
   for (let i = state.drops.length - 1; i >= 0; i--) {
     const drop = state.drops[i];
     if (drop.edibleOnly) continue;
-    if (dist(x, y, drop.x, drop.y) <= 44) {
+    if (dist(x, y, drop.x, drop.y) <= tapRadius) {
       collectDrop(state, drop);
       state.drops.splice(i, 1);
-      return;
+      collectedAny = true;
+      if (!opts?.coinVacuum) {
+        return;
+      }
     }
+  }
+  if (collectedAny) {
+    // Also nudge nearby drops slightly toward the tap point when vacuum is enabled
+    for (const drop of state.drops) {
+      if (drop.edibleOnly || drop.kind === 'bomb') continue;
+      const d = dist(x, y, drop.x, drop.y);
+      if (d <= 150 && d > 1) {
+        const ang = Math.atan2(y - drop.y, x - drop.x);
+        drop.vx = Math.cos(ang) * 180;
+        drop.vy = Math.sin(ang) * 180;
+      }
+    }
+    return;
   }
 
   // 5. Otherwise, drop fish food (if not Bonus round or Tank 5)
   if (state.mode !== 'bonus' && state.tank !== 5) {
     dropFoodAt(state, x, y, false);
   }
+}
+
+export function applyCoinVacuum(
+  state: GameState,
+  x: number,
+  y: number,
+  dt: number
+): number {
+  if (state.status !== 'playing' || state.paused) {
+    state.vacuumActive = false;
+    return 0;
+  }
+  state.vacuumActive = true;
+  state.vacuumX = clamp(x, 0, state.width);
+  state.vacuumY = clamp(y, 0, state.height);
+
+  const VACUUM_RADIUS = 190;
+  const COLLECT_RADIUS = 42;
+  let collected = 0;
+
+  for (let i = state.drops.length - 1; i >= 0; i--) {
+    const d = state.drops[i];
+    if (d.edibleOnly || d.kind === 'bomb') continue;
+    const distance = dist(x, y, d.x, d.y);
+    if (distance <= COLLECT_RADIUS) {
+      collectDrop(state, d, x, y);
+      state.drops.splice(i, 1);
+      collected += 1;
+    } else if (distance <= VACUUM_RADIUS) {
+      const pullStrength = 340 + (1 - distance / VACUUM_RADIUS) * 280;
+      const ang = Math.atan2(y - d.y, x - d.x);
+      d.x = clamp(d.x + Math.cos(ang) * pullStrength * dt, 24, state.width - 24);
+      d.y = clamp(d.y + Math.sin(ang) * pullStrength * dt, TOP_MARGIN + 8, FLOOR_Y);
+      // Pause expiration while actively being vacuumed in
+      d.life = Math.max(0, d.life - dt);
+    }
+  }
+
+  return collected;
+}
+
+export function stopCoinVacuum(state: GameState): void {
+  state.vacuumActive = false;
 }
 
 export function dropFoodAt(state: GameState, x: number, y: number, free = false): boolean {
@@ -1443,7 +1512,7 @@ function updateFish(state: GameState, dt: number): void {
     // Determine target (Wadsworth shelter, Gumbo lure, Food/Prey, or wander)
     let targetX: number | null = null;
     let targetY: number | null = null;
-    let speed = f.hunger > 55 ? 128 : 66;
+    let speed = f.hunger > 55 ? 148 : 112;
 
     if (wadsworth && f.species === 'guppy' && f.stage <= 1) {
       targetX = wadsworth.x;
@@ -1457,43 +1526,59 @@ function updateFish(state: GameState, dt: number): void {
       targetX = gumbo.x;
       targetY = gumbo.y;
       speed = 120;
-    } else if (f.hunger > 34) {
-      if (f.species === 'guppy' || f.species === 'breeder') {
-        let bestDist = Infinity;
-        let bestIdx = -1;
-        state.foods.forEach((food, idx) => {
-          if (food.kind === 'star_potion' && !(f.species === 'guppy' && f.stage >= 2 && !f.starGuppy)) {
-            return;
-          }
-          const d = dist(f.x, f.y, food.x, food.y);
-          if (d < bestDist) {
-            bestDist = d;
-            bestIdx = idx;
-          }
-        });
-        if (bestIdx !== -1) {
-          const food = state.foods[bestIdx];
-          targetX = food.x;
-          targetY = food.y;
-          if (bestDist < 26) {
-            state.foods.splice(bestIdx, 1);
-            f.chompTimer = 0.25;
-            soundEngine.chomp();
-            if (food.kind === 'star_potion') {
-              f.starGuppy = true;
-              f.hunger = 0;
-              spawnBurst(state, f.x, f.y, '#f472b6', 18, 'spark');
-              addFloatingText(state, 'STAR GUPPY!', f.x, f.y - 26, '#f472b6', 1.15);
-              soundEngine.grow();
-            } else {
-              const nutrition = food.kind === 'pellet_3' ? 68 : food.kind === 'pellet_2' ? 50 : 38;
-              f.hunger = Math.max(0, f.hunger - nutrition);
-              f.mealsEaten += food.kind === 'pellet_3' ? 2 : 1;
-              checkFishGrowth(state, f);
-            }
+    } else if ((f.species === 'guppy' || f.species === 'breeder') && f.hunger > 22) {
+      let bestReachableDist = Infinity;
+      let bestReachableIdx = -1;
+      let bestFallbackDist = Infinity;
+      let bestFallbackIdx = -1;
+
+      for (let idx = 0; idx < state.foods.length; idx++) {
+        const food = state.foods[idx];
+        if (food.kind === 'star_potion' && !(f.species === 'guppy' && f.stage >= 2 && !f.starGuppy)) {
+          continue;
+        }
+        const d = dist(f.x, f.y, food.x, food.y);
+        const timeToReach = d / speed;
+        const fallSpeed = Math.max(20, food.vy);
+        const timeBeforeDespawn = Math.max(0, (FLOOR_Y + 12 - food.y) / fallSpeed);
+
+        if (timeToReach <= timeBeforeDespawn + 0.35 && d < bestReachableDist) {
+          bestReachableDist = d;
+          bestReachableIdx = idx;
+        }
+        if (d < bestFallbackDist) {
+          bestFallbackDist = d;
+          bestFallbackIdx = idx;
+        }
+      }
+
+      const bestIdx = bestReachableIdx !== -1 ? bestReachableIdx : bestFallbackIdx;
+      const bestDist = bestReachableIdx !== -1 ? bestReachableDist : bestFallbackDist;
+
+      if (bestIdx !== -1) {
+        const food = state.foods[bestIdx];
+        targetX = food.x;
+        targetY = food.y;
+        if (bestDist < 28) {
+          state.foods.splice(bestIdx, 1);
+          f.chompTimer = 0.25;
+          soundEngine.chomp();
+          if (food.kind === 'star_potion') {
+            f.starGuppy = true;
+            f.hunger = 0;
+            spawnBurst(state, f.x, f.y, '#f472b6', 18, 'spark');
+            addFloatingText(state, 'STAR GUPPY!', f.x, f.y - 26, '#f472b6', 1.15);
+            soundEngine.grow();
+          } else {
+            const nutrition = food.kind === 'pellet_3' ? 68 : food.kind === 'pellet_2' ? 50 : 38;
+            f.hunger = Math.max(0, f.hunger - nutrition);
+            f.mealsEaten += food.kind === 'pellet_3' ? 2 : 1;
+            checkFishGrowth(state, f);
           }
         }
-      } else if (f.species === 'carnivore' || f.species === 'guppycruncher') {
+      }
+    } else if (f.hunger > 34) {
+      if (f.species === 'carnivore' || f.species === 'guppycruncher') {
         // Hunt Small/Baby Guppies!
         let bestDist = Infinity;
         let preyIdx = -1;
@@ -1604,8 +1689,8 @@ function updateFish(state: GameState, dt: number): void {
 
     if (targetX !== null && targetY !== null) {
       const ang = Math.atan2(targetY - f.y, targetX - f.x);
-      f.vx += (Math.cos(ang) * speed - f.vx) * Math.min(1, dt * 6);
-      f.vy += (Math.sin(ang) * speed - f.vy) * Math.min(1, dt * 6);
+      f.vx += (Math.cos(ang) * speed - f.vx) * Math.min(1, dt * 9);
+      f.vy += (Math.sin(ang) * speed - f.vy) * Math.min(1, dt * 9);
     } else {
       // Gentle aquarium wandering
       if (Math.random() < dt * 0.65) {
@@ -1695,27 +1780,50 @@ function updatePets(state: GameState, dt: number): void {
           pet.vx = 0;
         } else {
           pet.state = 'idle';
-          let targetDrop: DropEntity | null = null;
-          let bestDist = Infinity;
+          const STINKY_SPEED = 112;
+          const slowFactor = hasActivePet(state, 'seymour') ? 0.5 : 1;
+
+          // Always collect ANY collectible drop within reach so Stinky never walks past treasure!
+          for (let di = state.drops.length - 1; di >= 0; di--) {
+            const d = state.drops[di];
+            if (d.kind === 'bomb' || d.edibleOnly || d.kind === 'beetle') continue;
+            if (dist(pet.x, pet.y, d.x, d.y) < 42) {
+              collectDrop(state, d, pet.x, pet.y - 20);
+              state.drops.splice(di, 1);
+            }
+          }
+
+          // Priority 1: Pick the nearest drop already on (or nearly on) the floor!
+          let floorTarget: DropEntity | null = null;
+          let bestFloorDist = Infinity;
+          // Priority 2: If no floor drops exist, pick the falling drop Stinky can catch soonest!
+          let fallingTarget: DropEntity | null = null;
+          let bestCatchTime = Infinity;
+
           for (const d of state.drops) {
             if (d.kind === 'bomb' || d.edibleOnly || d.kind === 'beetle') continue;
-            if (d.y > state.height * 0.55) {
-              const dd = Math.abs(d.x - pet.x);
-              if (dd < bestDist) {
-                bestDist = dd;
-                targetDrop = d;
+            const horizDist = Math.abs(d.x - pet.x);
+            if (d.y >= FLOOR_Y - 26) {
+              if (horizDist < bestFloorDist) {
+                bestFloorDist = horizDist;
+                floorTarget = d;
+              }
+            } else {
+              const fallSpeed = Math.max(20, d.vy * slowFactor);
+              const tFall = Math.max(0, (FLOOR_Y - d.y) / fallSpeed);
+              const tWalk = horizDist / STINKY_SPEED;
+              const catchTime = Math.max(tFall, tWalk);
+              if (catchTime < bestCatchTime) {
+                bestCatchTime = catchTime;
+                fallingTarget = d;
               }
             }
           }
+
+          const targetDrop = floorTarget ?? fallingTarget;
           if (targetDrop) {
-            pet.vx = Math.sign(targetDrop.x - pet.x) * 84;
-            if (dist(pet.x, pet.y, targetDrop.x, targetDrop.y) < 38) {
-              const idx = state.drops.indexOf(targetDrop);
-              if (idx !== -1) {
-                collectDrop(state, targetDrop, pet.x, pet.y - 20);
-                state.drops.splice(idx, 1);
-              }
-            }
+            const dx = targetDrop.x - pet.x;
+            pet.vx = Math.abs(dx) <= 4 ? 0 : Math.sign(dx) * STINKY_SPEED;
           } else {
             if (Math.random() < dt * 0.4) pet.vx = (Math.random() < 0.5 ? -1 : 1) * 32;
           }
@@ -1997,13 +2105,23 @@ function updatePets(state: GameState, dt: number): void {
       }
 
       case 'brinkley': {
-        const foodIdx = state.foods.findIndex((f) => f.kind !== 'star_potion');
+        let foodIdx = -1;
+        let bestFoodDist = Infinity;
+        for (let fi = 0; fi < state.foods.length; fi++) {
+          const candidate = state.foods[fi];
+          if (candidate.kind === 'star_potion') continue;
+          const fd = dist(pet.x, pet.y, candidate.x, candidate.y);
+          if (fd < bestFoodDist) {
+            bestFoodDist = fd;
+            foodIdx = fi;
+          }
+        }
         if (foodIdx !== -1) {
           const food = state.foods[foodIdx];
           const ang = Math.atan2(food.y - pet.y, food.x - pet.x);
           pet.vx = Math.cos(ang) * 105;
           pet.vy = Math.sin(ang) * 105;
-          if (dist(pet.x, pet.y, food.x, food.y) < 34) {
+          if (bestFoodDist < 34) {
             state.foods.splice(foodIdx, 1);
             pet.chargeCount += 1;
             soundEngine.chomp();

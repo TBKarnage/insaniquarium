@@ -35,6 +35,8 @@ interface TankViewProps {
   selectedPets: PetId[];
   profile: SaveProfile;
   onOpenSettings: () => void;
+  onOpenHowTo: () => void;
+  modalPaused?: boolean;
   onExitToMenu: (shellsDelta?: number) => void;
   onLevelWon: (info: { tank: number; level: number; unlockedPet: PetId; shellsEarned: number; goBonus: boolean }) => void;
   onBonusDone: (shellsEarned: number) => void;
@@ -64,6 +66,8 @@ export const TankView: React.FC<TankViewProps> = ({
   selectedPets,
   profile,
   onOpenSettings,
+  onOpenHowTo,
+  modalPaused = false,
   onExitToMenu,
   onLevelWon,
   onBonusDone,
@@ -159,6 +163,7 @@ export const TankView: React.FC<TankViewProps> = ({
         // Hold-and-swipe (or press-and-hold) Coin & Gem Vacuum!
         if (
           !storeOpen &&
+          !modalPaused &&
           isPointerDownRef.current &&
           coinVacuumRef.current &&
           (pointerDraggedRef.current || pointerHeldMs >= 160)
@@ -168,7 +173,7 @@ export const TankView: React.FC<TankViewProps> = ({
           stopCoinVacuum(gs);
         }
 
-        if (!storeOpen) {
+        if (!storeOpen && !modalPaused) {
           stepGame(gs, dt);
         }
 
@@ -209,7 +214,7 @@ export const TankView: React.FC<TankViewProps> = ({
 
     rafId = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(rafId);
-  }, [storeOpen, onBonusDone, onTimeTrialDone]);
+  }, [storeOpen, modalPaused, onBonusDone, onTimeTrialDone]);
 
   const toTankCoords = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
@@ -527,6 +532,16 @@ export const TankView: React.FC<TankViewProps> = ({
 
           <button type="button" className="hud-btn hud-icon-btn" onClick={togglePause} title="Pause">
             {hud.paused ? '▶' : '⏸'}
+          </button>
+
+          <button
+            type="button"
+            className="hud-btn hud-icon-btn"
+            onClick={onOpenHowTo}
+            aria-label="How to Play"
+            title="How to Play"
+          >
+            ❓
           </button>
 
           <button

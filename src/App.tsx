@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { HowToPlayModal } from './components/HowToPlayModal';
 import { FishBadge, PetBadge } from './components/PetPortrait';
 import { PetSelectModal } from './components/PetSelectModal';
 import { SettingsModal } from './components/SettingsModal';
@@ -24,6 +25,7 @@ export const App: React.FC = () => {
   const [profile, setProfile] = useState<SaveProfile>(() => loadSaveProfile());
   const [screen, setScreen] = useState<ActiveScreen>({ kind: 'menu' });
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [howToOpen, setHowToOpen] = useState(false);
   const [encyclopediaOpen, setEncyclopediaOpen] = useState(false);
   const [pendingLaunch, setPendingLaunch] = useState<{
     mode: GameMode;
@@ -224,6 +226,8 @@ export const App: React.FC = () => {
           selectedPets={screen.pets}
           profile={profile}
           onOpenSettings={() => setSettingsOpen(true)}
+          onOpenHowTo={() => setHowToOpen(true)}
+          modalPaused={settingsOpen || howToOpen}
           onExitToMenu={(shellsDelta = 0) => {
             if (shellsDelta > 0) {
               setProfile((prev) => ({ ...prev, shells: prev.shells + shellsDelta }));
@@ -241,6 +245,7 @@ export const App: React.FC = () => {
             }))
           }
         />
+        {howToOpen && <HowToPlayModal onClose={() => setHowToOpen(false)} />}
         {settingsOpen && (
           <SettingsModal
             profile={profile}
@@ -282,14 +287,24 @@ export const App: React.FC = () => {
             <span>🐾 {unlockedPets.length}/24 Pets</span>
           </div>
 
-          <button
-            type="button"
-            className="hud-btn"
-            onClick={() => setSettingsOpen(true)}
-            aria-label="Settings"
-          >
-            ⚙ Settings
-          </button>
+          <div className="hud-group">
+            <button
+              type="button"
+              className="hud-btn gold"
+              onClick={() => setHowToOpen(true)}
+              aria-label="How to Play"
+            >
+              ❓ How to Play
+            </button>
+            <button
+              type="button"
+              className="hud-btn"
+              onClick={() => setSettingsOpen(true)}
+              aria-label="Settings"
+            >
+              ⚙ Settings
+            </button>
+          </div>
         </div>
 
         <div className="menu-hero">
@@ -450,6 +465,8 @@ export const App: React.FC = () => {
           onClose={() => setEncyclopediaOpen(false)}
         />
       )}
+
+      {howToOpen && <HowToPlayModal onClose={() => setHowToOpen(false)} />}
 
       {settingsOpen && (
         <SettingsModal
